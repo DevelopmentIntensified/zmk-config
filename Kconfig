@@ -1,0 +1,15 @@
+config ZMK_KLOG
+    bool "Key event logger (last 20 events, save to flash, type out)"
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_KLOG_ENABLED
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+
+if ZMK_KLOG
+
+config ZMK_KLOG_TYPE_DELAY_MS
+    int "Milliseconds between key press and release events while typing the log"
+    default 15
+    help
+      Raise this if characters are dropped when typing over Bluetooth.
+
+endif
