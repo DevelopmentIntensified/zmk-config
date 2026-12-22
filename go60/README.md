@@ -1,0 +1,15 @@
+# Go60 keymap
+
+`config/go60.keymap` is the Corne keymap (QWERTY, home row mods, Typing, Movement,
+Numbers, Symbols, Function, Lower) laid onto the Go60's 60 keys, plus MoErgo's
+stock Magic layer (Bluetooth, RGB, bootloader) and trackpad listeners.
+Built on MoErgo's official go60-zmk-config; use that repo's workflow and
+MoErgo's ZMK fork to build it. It is not built by this repo's CI and is untested.
+
+- Corne rows 1-3 are Go60 rows 2-4. Row 1 is a number row, and the extra
+  row 5 has brackets, parentheses and Page Up/Down.
+- Thumbs: the Corne's six thumb keys map to the Go60's six thumb-cluster keys.
+  Space sits on the innermost right thumb key, where the thumb rests.
+  The Corne has Space in the middle thumb key.
+- Gaming layers and the Factory layer are dropped. The home row hold positions
+  are remapped to Go60 positions.

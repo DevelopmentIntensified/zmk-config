@@ -6,4 +6,9 @@ Other layers are unchanged. Paste it into the Glove80 Layout Editor's
 "Custom ZMK" import, or build with MoErgo's firmware. It is not built by this
 repo's CI, which targets the Corne on upstream ZMK v0.3.0.
 
-Not done: a Go60 version (needs the Go60 key order; v52 only defines KB_TYPE_GO_60).
+Go60 version: see ../go60. Thumb keys are left as in Sunaku's stock layout.
+
+Carried over from your export: QWERTY first, `SPACE_FORGIVENESS`, `WORLD_USE_COMPOSE`,
+`ENFORCE_BILATERAL`, Linux (`'L'`), mouse keys off. The extra layouts from your export
+(Engrammer, Engram, Canary, Sturdy, Graphite, Gallium, Age of Empires) are not in v52,
+so they are not included.
