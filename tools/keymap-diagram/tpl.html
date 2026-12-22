@@ -30,6 +30,8 @@ button.t[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:v
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0}
 .legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line);border-bottom:4px solid var(--c)}
 .key.hit{box-shadow:0 0 0 3px #1a8f3c;transition:box-shadow .1s}
+.key.trig::before{content:'▸ 'attr(data-leads);position:absolute;top:1px;left:2px;right:2px;font-size:8px;line-height:1;color:#fff;background:#5b6770;border-radius:3px;padding:1px 2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}
+.reach{margin:4px 0 0 18px;padding:0;font-size:13px}
 .key .dot{position:absolute;top:2px;right:3px;width:8px;height:8px;border-radius:50%;background:#d93025}
 .key.swapto{box-shadow:0 0 0 3px #7b1fa2}
 .key.ghost{opacity:.5;border-style:dashed}
@@ -91,6 +93,6 @@ ul{margin:6px 0 6px 20px;padding:0}
 <p><strong>Home row mods and thumb timing:</strong> to change how sensitive they are, v52 has one setting block near the top of the keymap file (<code>DIFFICULTY_LEVEL</code>, and the thumb hold time).</p>
 <p><strong>Thumb keys:</strong> on the Go60 the main keys are the outermost thumb keys (Space on the right holds Symbols, Backspace on the left holds Movement). The Go60 export you sent has Space on the middle key; this is easy to swap if outermost is wrong.</p>
 <p><strong>Left out:</strong> v52's Colemak (its layer slot now holds Age of Empires), Enthium, Dvorak and macOS support, and the Corne's klog logger on the big boards (it is built into the Corne firmware only). The Go60 and Glove80 files are very large (about 10,000 lines each) because they carry all of v52's machinery.</p>
-<p><strong>Checked:</strong> the Corne builds in CI. The Go60 and Glove80 files are being compiled with MoErgo's firmware fork; nothing here has been flashed or typed on.</p>
+<p><strong>Checked:</strong> the Corne builds in CI, and the Go60 and Glove80 files both compile (left and right halves) with MoErgo's firmware fork. Nothing here has been flashed or typed on yet.</p>
 </div>
 </main>

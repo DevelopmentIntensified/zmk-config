@@ -21,6 +21,12 @@ function holdInfo(k){ // classify what a hold does
  let m=h.match(/^(hold|go|toggle|sticky) (.+)$/);
  if(m){const li=lidx(m[2]);return li>=0?{kind:m[1],li}:null}
  const li=lidx(h);return li>=0?{kind:'holdtap',li}:null}
+const KIND={hold:'Hold',holdtap:'Hold',go:'Tap to switch with',toggle:'Tap to toggle with',sticky:'Tap (one-shot) with'};
+function reachList(target){const b=bd(),out=[];b.layers.forEach((L,from)=>{L.keys.forEach((k,pos)=>{const h=holdInfo(k);if(h&&h.li===target&&from!==target)out.push({from:L.name,fromIdx:from,pos,kind:h.kind,key:k})})});
+ // collapse the same key repeated on many layers
+ const seen={},res=[];out.forEach(o=>{const id=o.pos+'|'+o.kind;if(seen[id]){seen[id].layers.push(o.from)}else{seen[id]={...o,layers:[o.from]};res.push(seen[id])}});return res}
+function reachHtml(target){const b=bd(),r=reachList(target);if(target===0)return '';if(!r.length)return '<br><span class="mut">How to reach it: no key on this board opens this layer.</span>';
+ return '<br><strong>How to reach it:</strong><ul class="reach">'+r.map(o=>{const kl=lab(o.key.k)||'layer';const where=o.layers.length>3?'on every layer that has this key':'from '+o.layers.join(', ');return `<li>${KIND[o.kind]||o.kind} the <b>${kl}</b> key ${o.pos}${b.main.includes(o.pos)?' (main thumb key)':''}, ${where}</li>`}).join('')+'</ul>'}
 function render(){
  const b=bd(),Lall=b.layers;
  $('boards').innerHTML='';DATA.boards.forEach((x,i)=>{const e=document.createElement('button');e.className='t';e.textContent=x.name;e.setAttribute('aria-pressed',i==bi);e.onclick=()=>{bi=i;view=0;active=[];sel=-1;swapMode=false;render()};$('boards').append(e)});
@@ -34,11 +40,11 @@ function render(){
  const bl=bd().id;
  b.geo.forEach(([x,y,r],i)=>{const li=effLayer(i),k=Lall[li].keys[i];const e=document.createElement('div');
   e.className='key'+(core.has(i)?'':' extra')+(main.has(i)?' main':'')+(k.t=='trans'?' trans':'')+(k.t=='none'?' none':'')+(i==sel?' sel':'')+(i==swapTo?' swapto':'');
-  e.dataset.s=k.s;e.dataset.pos=i;e.style.left=x*56+'px';e.style.top=y*56+'px';if(r)e.style.transform='rotate('+r+'deg)';
-  const name=`${b.name.split(' (')[0]} · ${Lall[li].name} · pos ${i}`;e.setAttribute('aria-label',name);e.title=name;
+  const hi=holdInfo(k);if(hi){e.classList.add('trig');e.dataset.leads=Lall[hi.li].name}e.dataset.s=k.s;e.dataset.pos=i;e.style.left=x*56+'px';e.style.top=y*56+'px';if(r)e.style.transform='rotate('+r+'deg)';
+  const name=`${b.name.split(' (')[0]} · ${Lall[li].name} · pos ${i}`+(hi?` · opens ${Lall[hi.li].name}`:'');e.setAttribute('aria-label',name);e.title=name;
   e.innerHTML=(k.t=='trans'?'<b>▽</b>':`<b>${lab(k.k)}</b>`)+(k.h?`<i>${lab(k.h)}</i>`:'')+(notes.some(n=>n.board==bl&&n.pos==i)?'<span class="dot" title="has your feedback"></span>':'');
   wire(e,i,k);bdv.append(e)});
- const n=(NOTE[b.id][L.name]||NOTE[b.id]._);$('layerNote').innerHTML='<strong>'+L.name+'</strong>: '+n;
+ const n=(NOTE[b.id][L.name]||NOTE[b.id]._);$('layerNote').innerHTML='<strong>'+L.name+'</strong>: '+n+reachHtml(view);
  if(sel>=0)info(sel);
  renderFb();
 }
@@ -61,7 +67,7 @@ function endPress(i,k,left){
  sel=i;render();info(i);openFb(i);
 }
 function info(i){const b=bd(),li=effLayer(i),L=b.layers[li],k=L.keys[i];const core=b.core.includes(i);
- $('info').innerHTML=`<strong>${b.name.split(' (')[0]} · ${L.name} · pos ${i}</strong><br>Tap: ${k.t=='trans'?'passes through to the layer below':(k.k||'nothing')}${k.h?` · Hold/action: ${k.h}`:''}<br><span class="mut">${core?'Corne core key':'Extra key, not on the Corne'}${b.main.includes(i)?' · main thumb key':''} · source: ${SRC[k.s]}</span>`}
+ $('info').innerHTML=`<strong>${b.name.split(' (')[0]} · ${L.name} · pos ${i}</strong><br>Tap: ${k.t=='trans'?'passes through to the layer below':(k.k||'nothing')}${k.h?` · Hold/action: ${k.h}`:''}${(()=>{const h=holdInfo(k);return h?`<br><strong>${KIND[h.kind]||h.kind} → ${b.layers[h.li].name} layer</strong>`:''})()}<br><span class="mut">${core?'Corne core key':'Extra key, not on the Corne'}${b.main.includes(i)?' · main thumb key':''} · source: ${SRC[k.s]}</span>`}
 addEventListener('pointerup',()=>{if(press)endPress(press.i,null)});addEventListener('pointercancel',()=>{if(press)endPress(press.i,null,true)});
 // PC keyboard
 const PCMAP={' ':'Space',Enter:'Enter',Tab:'Tab',Backspace:'⌫',Delete:'Del',Escape:'Esc',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',PageUp:'PgUp',PageDown:'PgDn',CapsLock:'Caps'};
