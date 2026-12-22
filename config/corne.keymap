@@ -178,7 +178,7 @@
 
         Movement {
             bindings = <
-&none  &none     &none     &none      &none      &kp LC(X)    &none      &none           &none         &none      &none    &none
+&none  &kp LC(A)  &none     &none      &none      &kp LC(X)    &none      &kp LC(LEFT)    &kp LC(RIGHT) &none      &none    &none
 &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp LC(C)    &kp LEFT   &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &none    &none
 &none  &none     &none     &none      &none      &kp LC(V)    &kp LC(F)  &kp HOME        &kp PG_UP     &kp PG_DN  &kp END  &none
                            &none      &none      &tog 0       &kp TAB    &kp LC(Z)       &kp LC(Y)
