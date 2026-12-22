@@ -29,6 +29,16 @@ button.t[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:v
 .key[data-s=moergo]{border-bottom-color:#7b1fa2}.key[data-s=export]{border-bottom-color:#0277bd}.key[data-s=gaming]{border-bottom-color:#c2185b}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0}
 .legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line);border-bottom:4px solid var(--c)}
+.key.hit{box-shadow:0 0 0 3px #1a8f3c;transition:box-shadow .1s}
+.key .dot{position:absolute;top:2px;right:3px;width:8px;height:8px;border-radius:50%;background:#d93025}
+.key.swapto{box-shadow:0 0 0 3px #7b1fa2}
+.key.ghost{opacity:.5;border-style:dashed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.bar .pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 10px;font-size:13px}
+textarea{width:100%;min-height:60px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;display:none;max-width:90vw;z-index:9}
+.fb{border-top:1px solid var(--line);padding:6px 0;display:flex;gap:8px;justify-content:space-between;font-size:14px}
+button.s{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}
 .sw{background:var(--extra)}
 #info{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px;min-height:64px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
@@ -40,13 +50,25 @@ ul{margin:6px 0 6px 20px;padding:0}
 <main>
 <h1>One keyboard layout, three boards</h1>
 <p class="mut">Corne (42 keys), Go60 (60 keys) and Glove80 (80 keys). Pick a board and a layer. Click a key to see what it does and where it came from.</p>
-<p><strong>How to leave feedback:</strong> select any text, or click a key and then use the comment control on this page, and write what you want changed. Start the comment with the key's name shown in the box below the diagram (for example "Go60 · Base · pos 59"), so the change can be matched to the exact key. Claude reads those comments.</p>
+<p><strong>Try it like a keyboard:</strong> press and hold a thumb key (or any key that shows a layer name) to see that layer while you hold it. Let go and it returns. A quick click is a tap. <em>go</em> keys switch layer, <em>toggle</em> keys stay on until clicked again. Type on your PC keyboard and the matching key lights up; if that character is on another layer, you are told which one.</p>
+<p><strong>Leaving feedback, two ways:</strong> (1) <b>notes on a key</b>: click a key, then use the box that appears under the diagram. You can also suggest a swap of two keys. These are saved on the page, and the button at the bottom copies them all to paste into the chat. (2) Page comments, as before: select any text, or click a key and then use the comment control on this page, and write what you want changed. Start the comment with the key's name shown below the diagram. Claude reads those comments.</p>
 
 <div class="tabs" id="boards" role="group" aria-label="Board"></div>
 <div class="tabs" id="layers" role="group" aria-label="Layer"></div>
 <div class="legend" id="legend"></div>
 <div class="stage"><div class="board" id="board"></div></div>
+<div class="bar"><span class="pill" id="state"></span><button class="s" id="reset">Reset to base layer</button></div>
 <div id="info" aria-live="polite">Click a key.</div>
+<div class="card" id="fbBox" hidden>
+ <strong id="fbTitle"></strong>
+ <textarea id="fbText" placeholder="What should change on this key, or what feels wrong?"></textarea>
+ <div class="bar"><button class="s" id="fbSave">Save note</button><button class="s" id="fbSwap">Suggest swapping with another key…</button><span class="mut" id="fbHint"></span></div>
+</div>
+<div class="card"><strong>Your feedback so far</strong> <span class="mut" id="fbStore"></span>
+ <div id="fbList" class="mut">Nothing yet.</div>
+ <div class="bar"><button class="s" id="fbCopy">Copy all feedback</button><span class="mut">Paste it into the chat with Claude.</span></div>
+</div>
+<div id="toast" role="status"></div>
 <div class="card" id="layerNote"></div>
 
 <h2>How this was put together</h2>
@@ -56,48 +78,16 @@ ul{margin:6px 0 6px 20px;padding:0}
 <ul>
 <li><span style="color:#2e7d32">Green</span>: your own Corne keymap in this repo (<code>config/corne.keymap</code>), including the home row mods and thumb holds.</li>
 <li><span style="color:#e8a100">Amber</span>: new in this merge, written for it (extra keys, the Mouse layer, the Glove80 Magic layer, and three Movement keys on the Corne).</li>
-<li><span style="color:#7b1fa2">Purple</span>: MoErgo's stock Go60 config (the Go60 Magic layer and the trackpad setup).</li>
+<li><span style="color:#7b1fa2">Purple</span>: MoErgo's stock Go60 config (the trackpad scroll and click setup).</li>
+<li><span style="color:#00897b">Teal</span>: your Go60 export (the Magic and Keypad layers; its trackpad speeds are used too).</li>
 <li><span style="color:#0277bd">Blue</span>: your Glove80 export (the Age of Empires layer and its macro).</li>
 <li><span style="color:#c2185b">Pink</span>: your old Corne Gaming layer, now only on the Go60 and Glove80.</li>
 </ul>
 <p><strong>How much comes from Sunaku's v52: almost nothing in the main files.</strong> <code>go60/config/go60.keymap</code> and <code>glove80/glove80.keymap</code> contain no v52 code at all. They borrow ideas only: Miryoku-style thumb layers and the thumb position you use, both of which your export already had. The one place v52 is really present is the optional file <code>glove80/glove80-sunaku-extras.keymap</code> (not drawn here), which is the full v52 file, 32 layers, with 8 of them (QWERTY, Typing, Cursor, Number, Function, Symbol, Lower, Gaming) replaced by the Corne versions. The other 24 are v52's own, unchanged, apart from putting QWERTY first: Dvorak, Colemak, Enthium, macOS, Emoji, World, Mouse, System, Factory, Magic and the rest. A copy of v52 as exported, with your settings, is kept as <code>reference-sunaku-v52-qwerty.keymap</code>.</p>
+<p><strong>What came from your Go60 export.</strong> Its key order (checked against its position names), the Keypad and Magic layers, the left trackpad speed, Y-invert and scroll settings, and the Space position on the middle right thumb key. It is very close to MoErgo's stock config, so little there was customized. Its SymbolNav layer is not carried over, because the Corne Movement and Symbols layers cover it.</p>
 <p><strong>What came from your Glove80 export.</strong> The Age of Empires layer and its <code>goToKing</code> macro, the position of Space and Backspace on the outermost lower thumb keys (and Backspace holding a movement layer), and your settings (space forgiveness, native Compose, bilateral home row mods, Linux, mouse keys off). Its other layouts (Engrammer, Engram, Canary, Sturdy, Graphite, Gallium) are not in v52, so they are not in anything here. The export is Sunaku's v40 with your edits, so the export itself is the older version.</p>
 <p><strong>What was changed and why.</strong> Gaming and Gaming2 were removed from the Corne as asked. Layer numbers were shifted to match. On the Go60 and Glove80, the Corne's rows were laid onto each board's grid, the hold-tap position lists were remapped to the new key numbers, and Space moved to the outermost lower right thumb key. Three Movement keys were added on the Corne (select all, word left and word right).</p>
 <p><strong>What was left out.</strong> From v52 in the main Glove80 file: Emoji, World, Mouse, System, the other alphabets and macOS support. The Go60 has only 60 keys, so Sunaku's 80-key layers do not fit there at all. Neither big board has the Corne's klog logger, since that is built into the Corne firmware only.</p>
 <p><strong>Not yet checked on hardware.</strong> The Corne builds in CI. The Go60 and Glove80 keymaps compiled with MoErgo’s fork in a separate build at an earlier commit, before the latest thumb-key changes, but none of the three has been flashed or typed on.</p>
 </div>
 </main>
-<script>
-const DATA=__DATA__;
-const SRC={corne:'Your Corne keymap',new:'New in this merge',moergo:"MoErgo's stock Go60 config",export:'Your Glove80 export',gaming:'Your old Corne Gaming layer'};
-const NOTE={
-corne:{_:'All of these layers are your existing Corne keymap. The only edits: Gaming and Gaming2 were removed, and three Movement keys were added (select all, word left, word right).'},
-go60:{Base:'Corne base laid onto the Go60. Rows 2 to 4 are the Corne rows. The number row and the bracket row are new shortcuts. Space and Backspace are on the outermost thumb keys.',Magic:"MoErgo's stock Go60 Magic layer (Bluetooth, RGB, bootloader), with the Factory key removed.",Gaming:'Your old Corne Gaming layer, moved onto the Go60 grid. Toggle it from the Lower layer.',Mouse:'New. It switches on while you touch either trackpad and off 300 ms after the last touch. The thumb keys click.',_:'Corne layer laid onto the Go60 grid. Keys outside the Corne core are new shortcuts or empty.'},
-glove80:{Base:'Corne base laid onto the Glove80. F-keys, number row, arrows, Page Up/Down and brackets are new shortcuts.',Magic:'New and generic: Bluetooth, RGB, USB/BLE output, bootloader and reset. It is not the Sunaku or MoErgo layer.',Gaming:'Your old Corne Gaming layer, moved onto the Glove80 grid.',AoE:'Copied unchanged from your Glove80 export, with its goToKing macro.',_:'Corne layer laid onto the Glove80 grid. Keys outside the Corne core are new shortcuts or empty.'}};
-let bi=0,li=0,sel=-1;
-const $=i=>document.getElementById(i);
-function lab(k){const m={ESCAPE:'Esc',BACKSPACE:'⌫',BSPC:'⌫',DELETE:'Del',DEL:'Del',SPACE:'Space',ENTER:'Enter',RET:'Enter',TAB:'Tab',LEFT_GUI:'Gui',LEFT_ALT:'Alt',LEFT_CONTROL:'Ctrl',RIGHT_GUI:'Gui',RIGHT_ALT:'Alt',RCTRL:'Ctrl',LSHIFT:'Shift',RIGHT_SHIFT:'Shift',LSHFT:'Shift',RSHFT:'Shift',SEMICOLON:';',SEMI:';',COMMA:',',DOT:'.',PERIOD:'.',FSLH:'/',BSLH:'\\',MINUS:'-',EQUAL:'=',GRAVE:'`',SQT:"'",APOS:"'",LBKT:'[',RBKT:']',LEFT_BRACKET:'[',RIGHT_BRACKET:']',UP_ARROW:'↑',DOWN_ARROW:'↓',UP:'↑',DOWN:'↓',LEFT:'←',RIGHT:'→',PG_UP:'PgUp',PG_DN:'PgDn',NUMBER_0:'0',CAPS:'Caps',STAR:'*',PERCENT:'%'};
- if(!k)return '';let s=k.replace(/^N(\d)$/,'$1').replace(/^NUMBER_/,'');return m[s]||m[k]||s}
-function render(){
- const b=DATA.boards[bi],L=b.layers[li];
- $('boards').innerHTML='';DATA.boards.forEach((x,i)=>{const e=document.createElement('button');e.className='t';e.textContent=x.name;e.setAttribute('aria-pressed',i==bi);e.onclick=()=>{bi=i;li=0;sel=-1;render()};$('boards').append(e)});
- $('layers').innerHTML='';b.layers.forEach((x,i)=>{const e=document.createElement('button');e.className='t';e.textContent=x.name;e.setAttribute('aria-pressed',i==li);e.onclick=()=>{li=i;render()};$('layers').append(e)});
- const used=new Set(L.keys.map(k=>k.s)); $('legend').innerHTML='<span style="--c:#999;background:var(--core)">core key</span><span class="sw" style="--c:#999">extra key</span><span style="outline:3px solid var(--main);outline-offset:-2px;--c:#999">main thumb key</span>'+Object.keys(SRC).filter(s=>used.has(s)).map(s=>`<span style="--c:${{corne:'#2e7d32',new:'#e8a100',moergo:'#7b1fa2',export:'#0277bd',gaming:'#c2185b'}[s]}">${SRC[s]}</span>`).join('');
- const core=new Set(b.core),main=new Set(b.main);
- let mx=0,my=0;b.geo.forEach(([x,y])=>{mx=Math.max(mx,x);my=Math.max(my,y)});
- const bd=$('board');bd.style.width=(mx*56+52)+'px';bd.style.height=(my*56+54)+'px';bd.innerHTML='';
- L.keys.forEach((k,i)=>{const [x,y]=b.geo[i];const e=document.createElement('div');
-  e.className='key'+(core.has(i)?'':' extra')+(main.has(i)?' main':'')+(k.t=='trans'?' trans':'')+(k.t=='none'?' none':'')+(i==sel?' sel':'');
-  e.dataset.s=k.s;e.style.left=x*56+'px';e.style.top=y*56+'px';
-  const name=`${b.name.split(' (')[0]} · ${L.name} · pos ${i}`;e.setAttribute('aria-label',name);e.title=name;
-  e.innerHTML=(k.t=='trans'?'<b>▽</b>':`<b>${lab(k.k)}</b>`)+(k.h?`<i>${lab(k.h)}</i>`:'');
-  e.onclick=()=>{sel=i;render();info(i)};bd.append(e)});
- const n=(NOTE[b.id][L.name]||NOTE[b.id]._);$('layerNote').innerHTML='<strong>'+L.name+'</strong>: '+n;
- if(sel>=0)info(sel);
-}
-function info(i){const b=DATA.boards[bi],L=b.layers[li],k=L.keys[i];const core=b.core.includes(i);
- $('info').innerHTML=`<strong>${b.name.split(' (')[0]} · ${L.name} · pos ${i}</strong><br>Tap: ${k.t=='trans'?'passes through to the layer below':(k.k||'nothing')}${k.h?` · Hold/action: ${k.h}`:''}<br><span class="mut">${core?'Corne core key':'Extra key, not on the Corne'}${b.main.includes(i)?' · main thumb key':''} · source: ${SRC[k.s]}</span>`}
-render();
-</script>
-</body>
-</html>
