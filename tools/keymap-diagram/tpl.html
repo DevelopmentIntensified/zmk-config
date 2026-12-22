@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Merged keymap diagrams: Corne, Go60, Glove80</title>
+<meta name="claude:search" content="Interactive diagrams of one keyboard layout on three boards: a 42-key Corne, a 60-key Go60 and an 80-key Glove80. Pick a board and a layer to see each key's tap and hold action, which keys are extras, and where each key came from. Comment on any key to leave feedback.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f5f1;--ink:#1d1d1b;--mut:#6a675f;--card:#fff;--line:#d9d6cc;--core:#fff;--extra:#fff3d6;--main:#1a73e8}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--ink:#ecebe6;--mut:#a09d94;--card:#1f1f1c;--line:#3a3935;--core:#26261f;--extra:#4a3d17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+p{margin:6px 0}.mut{color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+button.t{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+button.t[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+.board{position:relative;margin:0 auto}
+.key{position:absolute;width:50px;height:50px;border:1px solid var(--line);border-bottom-width:4px;border-radius:7px;background:var(--core);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.1;text-align:center;cursor:pointer;padding:1px;overflow:hidden}
+.key b{font-weight:600;font-size:12px;max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.key i{font-style:normal;font-size:9px;color:var(--mut);max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.key.extra{background:var(--extra)}
+.key.main{outline:3px solid var(--main);outline-offset:1px}
+.key.trans{opacity:.35}.key.none b{opacity:.3}
+.key.sel{box-shadow:0 0 0 3px #d93025}
+.key[data-s=corne]{border-bottom-color:#2e7d32}.key[data-s=new]{border-bottom-color:#e8a100}
+.key[data-s=moergo]{border-bottom-color:#7b1fa2}.key[data-s=export]{border-bottom-color:#0277bd}.key[data-s=gaming]{border-bottom-color:#c2185b}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line);border-bottom:4px solid var(--c)}
+.sw{background:var(--extra)}
+#info{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px;min-height:64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
+ul{margin:6px 0 6px 20px;padding:0}
+</style>
+</head>
+<body>
+<main>
+<h1>One keyboard layout, three boards</h1>
+<p class="mut">Corne (42 keys), Go60 (60 keys) and Glove80 (80 keys). Pick a board and a layer. Click a key to see what it does and where it came from.</p>
+<p><strong>How to leave feedback:</strong> select any text, or click a key and then use the comment control on this page, and write what you want changed. Start the comment with the key's name shown in the box below the diagram (for example "Go60 · Base · pos 59"), so the change can be matched to the exact key. Claude reads those comments.</p>
+
+<div class="tabs" id="boards" role="group" aria-label="Board"></div>
+<div class="tabs" id="layers" role="group" aria-label="Layer"></div>
+<div class="legend" id="legend"></div>
+<div class="stage"><div class="board" id="board"></div></div>
+<div id="info" aria-live="polite">Click a key.</div>
+<div class="card" id="layerNote"></div>
+
+<h2>How this was put together</h2>
+<div class="card">
+<p><strong>The design rule.</strong> The Corne layout is the core. Every Corne key, layer and thumb hold sits in the same finger position on the Go60 and Glove80. Extra keys on the bigger boards (shaded yellow) are shortcuts only, so everything is still reachable the Corne way. Gaming and Age of Empires exist only on the bigger boards.</p>
+<p><strong>Where each board's keys come from</strong> (the colored bar under each key):</p>
+<ul>
+<li><span style="color:#2e7d32">Green</span>: your own Corne keymap in this repo (<code>config/corne.keymap</code>), including the home row mods and thumb holds.</li>
+<li><span style="color:#e8a100">Amber</span>: new in this merge, written for it (extra keys, the Mouse layer, the Glove80 Magic layer, and three Movement keys on the Corne).</li>
+<li><span style="color:#7b1fa2">Purple</span>: MoErgo's stock Go60 config (the Go60 Magic layer and the trackpad setup).</li>
+<li><span style="color:#0277bd">Blue</span>: your Glove80 export (the Age of Empires layer and its macro).</li>
+<li><span style="color:#c2185b">Pink</span>: your old Corne Gaming layer, now only on the Go60 and Glove80.</li>
+</ul>
+<p><strong>How much comes from Sunaku's v52: almost nothing in the main files.</strong> <code>go60/config/go60.keymap</code> and <code>glove80/glove80.keymap</code> contain no v52 code at all. They borrow ideas only: Miryoku-style thumb layers and the thumb position you use, both of which your export already had. The one place v52 is really present is the optional file <code>glove80/glove80-sunaku-extras.keymap</code> (not drawn here), which is the full v52 file, 32 layers, with 8 of them (QWERTY, Typing, Cursor, Number, Function, Symbol, Lower, Gaming) replaced by the Corne versions. The other 24 are v52's own, unchanged, apart from putting QWERTY first: Dvorak, Colemak, Enthium, macOS, Emoji, World, Mouse, System, Factory, Magic and the rest. A copy of v52 as exported, with your settings, is kept as <code>reference-sunaku-v52-qwerty.keymap</code>.</p>
+<p><strong>What came from your Glove80 export.</strong> The Age of Empires layer and its <code>goToKing</code> macro, the position of Space and Backspace on the outermost lower thumb keys (and Backspace holding a movement layer), and your settings (space forgiveness, native Compose, bilateral home row mods, Linux, mouse keys off). Its other layouts (Engrammer, Engram, Canary, Sturdy, Graphite, Gallium) are not in v52, so they are not in anything here. The export is Sunaku's v40 with your edits, so the export itself is the older version.</p>
+<p><strong>What was changed and why.</strong> Gaming and Gaming2 were removed from the Corne as asked. Layer numbers were shifted to match. On the Go60 and Glove80, the Corne's rows were laid onto each board's grid, the hold-tap position lists were remapped to the new key numbers, and Space moved to the outermost lower right thumb key. Three Movement keys were added on the Corne (select all, word left and word right).</p>
+<p><strong>What was left out.</strong> From v52 in the main Glove80 file: Emoji, World, Mouse, System, the other alphabets and macOS support. The Go60 has only 60 keys, so Sunaku's 80-key layers do not fit there at all. Neither big board has the Corne's klog logger, since that is built into the Corne firmware only.</p>
+<p><strong>Not yet checked on hardware.</strong> The Corne builds in CI. The Go60 and Glove80 keymaps compiled with MoErgo’s fork in a separate build at an earlier commit, before the latest thumb-key changes, but none of the three has been flashed or typed on.</p>
+</div>
+</main>
+<script>
+const DATA=__DATA__;
+const SRC={corne:'Your Corne keymap',new:'New in this merge',moergo:"MoErgo's stock Go60 config",export:'Your Glove80 export',gaming:'Your old Corne Gaming layer'};
+const NOTE={
+corne:{_:'All of these layers are your existing Corne keymap. The only edits: Gaming and Gaming2 were removed, and three Movement keys were added (select all, word left, word right).'},
+go60:{Base:'Corne base laid onto the Go60. Rows 2 to 4 are the Corne rows. The number row and the bracket row are new shortcuts. Space and Backspace are on the outermost thumb keys.',Magic:"MoErgo's stock Go60 Magic layer (Bluetooth, RGB, bootloader), with the Factory key removed.",Gaming:'Your old Corne Gaming layer, moved onto the Go60 grid. Toggle it from the Lower layer.',Mouse:'New. It switches on while you touch either trackpad and off 300 ms after the last touch. The thumb keys click.',_:'Corne layer laid onto the Go60 grid. Keys outside the Corne core are new shortcuts or empty.'},
+glove80:{Base:'Corne base laid onto the Glove80. F-keys, number row, arrows, Page Up/Down and brackets are new shortcuts.',Magic:'New and generic: Bluetooth, RGB, USB/BLE output, bootloader and reset. It is not the Sunaku or MoErgo layer.',Gaming:'Your old Corne Gaming layer, moved onto the Glove80 grid.',AoE:'Copied unchanged from your Glove80 export, with its goToKing macro.',_:'Corne layer laid onto the Glove80 grid. Keys outside the Corne core are new shortcuts or empty.'}};
+let bi=0,li=0,sel=-1;
+const $=i=>document.getElementById(i);
+function lab(k){const m={ESCAPE:'Esc',BACKSPACE:'⌫',BSPC:'⌫',DELETE:'Del',DEL:'Del',SPACE:'Space',ENTER:'Enter',RET:'Enter',TAB:'Tab',LEFT_GUI:'Gui',LEFT_ALT:'Alt',LEFT_CONTROL:'Ctrl',RIGHT_GUI:'Gui',RIGHT_ALT:'Alt',RCTRL:'Ctrl',LSHIFT:'Shift',RIGHT_SHIFT:'Shift',LSHFT:'Shift',RSHFT:'Shift',SEMICOLON:';',SEMI:';',COMMA:',',DOT:'.',PERIOD:'.',FSLH:'/',BSLH:'\\',MINUS:'-',EQUAL:'=',GRAVE:'`',SQT:"'",APOS:"'",LBKT:'[',RBKT:']',LEFT_BRACKET:'[',RIGHT_BRACKET:']',UP_ARROW:'↑',DOWN_ARROW:'↓',UP:'↑',DOWN:'↓',LEFT:'←',RIGHT:'→',PG_UP:'PgUp',PG_DN:'PgDn',NUMBER_0:'0',CAPS:'Caps',STAR:'*',PERCENT:'%'};
+ if(!k)return '';let s=k.replace(/^N(\d)$/,'$1').replace(/^NUMBER_/,'');return m[s]||m[k]||s}
+function render(){
+ const b=DATA.boards[bi],L=b.layers[li];
+ $('boards').innerHTML='';DATA.boards.forEach((x,i)=>{const e=document.createElement('button');e.className='t';e.textContent=x.name;e.setAttribute('aria-pressed',i==bi);e.onclick=()=>{bi=i;li=0;sel=-1;render()};$('boards').append(e)});
+ $('layers').innerHTML='';b.layers.forEach((x,i)=>{const e=document.createElement('button');e.className='t';e.textContent=x.name;e.setAttribute('aria-pressed',i==li);e.onclick=()=>{li=i;render()};$('layers').append(e)});
+ const used=new Set(L.keys.map(k=>k.s)); $('legend').innerHTML='<span style="--c:#999;background:var(--core)">core key</span><span class="sw" style="--c:#999">extra key</span><span style="outline:3px solid var(--main);outline-offset:-2px;--c:#999">main thumb key</span>'+Object.keys(SRC).filter(s=>used.has(s)).map(s=>`<span style="--c:${{corne:'#2e7d32',new:'#e8a100',moergo:'#7b1fa2',export:'#0277bd',gaming:'#c2185b'}[s]}">${SRC[s]}</span>`).join('');
+ const core=new Set(b.core),main=new Set(b.main);
+ let mx=0,my=0;b.geo.forEach(([x,y])=>{mx=Math.max(mx,x);my=Math.max(my,y)});
+ const bd=$('board');bd.style.width=(mx*56+52)+'px';bd.style.height=(my*56+54)+'px';bd.innerHTML='';
+ L.keys.forEach((k,i)=>{const [x,y]=b.geo[i];const e=document.createElement('div');
+  e.className='key'+(core.has(i)?'':' extra')+(main.has(i)?' main':'')+(k.t=='trans'?' trans':'')+(k.t=='none'?' none':'')+(i==sel?' sel':'');
+  e.dataset.s=k.s;e.style.left=x*56+'px';e.style.top=y*56+'px';
+  const name=`${b.name.split(' (')[0]} · ${L.name} · pos ${i}`;e.setAttribute('aria-label',name);e.title=name;
+  e.innerHTML=(k.t=='trans'?'<b>▽</b>':`<b>${lab(k.k)}</b>`)+(k.h?`<i>${lab(k.h)}</i>`:'');
+  e.onclick=()=>{sel=i;render();info(i)};bd.append(e)});
+ const n=(NOTE[b.id][L.name]||NOTE[b.id]._);$('layerNote').innerHTML='<strong>'+L.name+'</strong>: '+n;
+ if(sel>=0)info(sel);
+}
+function info(i){const b=DATA.boards[bi],L=b.layers[li],k=L.keys[i];const core=b.core.includes(i);
+ $('info').innerHTML=`<strong>${b.name.split(' (')[0]} · ${L.name} · pos ${i}</strong><br>Tap: ${k.t=='trans'?'passes through to the layer below':(k.k||'nothing')}${k.h?` · Hold/action: ${k.h}`:''}<br><span class="mut">${core?'Corne core key':'Extra key, not on the Corne'}${b.main.includes(i)?' · main thumb key':''} · source: ${SRC[k.s]}</span>`}
+render();
+</script>
+</body>
+</html>
