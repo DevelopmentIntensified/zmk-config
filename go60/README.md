@@ -12,3 +12,11 @@ MoErgo's ZMK fork to build it. It is not built by this repo's CI and is untested
   Space sits on the innermost right thumb key, where the thumb rests.
   The Corne has Space in the middle thumb key.
 - Gaming is toggled from the Lower layer; the Factory layer is dropped. Hold-trigger positions are remapped to Go60 positions.
+
+## Trackpad click layer
+
+Moving either trackpad turns on the Mouse layer for 300 ms after the last touch,
+then it turns itself off (`zip_temp_layer`, as in MoErgo's own config). While it
+is on, the thumb keys click: left thumb outer to inner is right, middle, left
+click, and right thumb inner to outer is left, middle, right click. Typing
+elsewhere is unaffected, and the stock trackpad scaling and right-click tap mapping are kept.
