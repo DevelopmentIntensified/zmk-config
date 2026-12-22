@@ -26,7 +26,7 @@ B="$REPO/.build"; mkdir -p "$B" "$REPO/firmware"
 
 # mapfile of: fork|board|shield|name|keymap|cmake-args   (targets whose keymap is missing are skipped)
 mapfile -t JOBS < <(python3 "$REPO/scripts/targets.py" "$REPO")
-want() { [ ${#ONLY[@]} -eq 0 ] && return 0; for o in "${ONLY[@]}"; do [ "$o" = "$1" ] && return 0; done; return 1; }
+want() { [ ${#ONLY[@]} -eq 0 ] && return 0; for o in "${ONLY[@]}"; do [ "$o" = "$1" ] || [ "$o" = "${1%-[lr]h}" ] && return 0; done; return 1; }
 need_fork() { for j in "${JOBS[@]}"; do IFS='|' read -r f _ _ n _ _ <<<"$j"; [ "$f" = "$1" ] && want "$n" && return 0; done; return 1; }
 
 # registers Zephyr with CMake (lives in $HOME, so it is not part of the cached workspace) and installs python deps
@@ -79,5 +79,7 @@ command -v ccache >/dev/null && ccache -z >/dev/null
 SECONDS=0; pids=(); rc=0
 for j in "${JOBS[@]}"; do build "$j" & pids+=($!); done
 for p in "${pids[@]}"; do wait "$p" || rc=1; done
+# MoErgo boards: join the halves into one file (left then right) like MoErgo'"'"'s own build does
+for l in "$REPO"/firmware/*-lh.uf2; do [ -f "$l" ] || continue; r="${l%-lh.uf2}-rh.uf2"; [ -f "$r" ] && cat "$l" "$r" > "${l%-lh.uf2}.uf2" && echo "JOINED $(basename "${l%-lh.uf2}").uf2"; done
 echo "built in ${SECONDS}s"; command -v ccache >/dev/null && ccache -s | grep -iE "hit|miss" | head -4
 exit $rc
