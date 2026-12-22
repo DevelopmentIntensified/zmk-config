@@ -3642,7 +3642,6 @@ behaviors {
     #binding-cells = <2>;
     bindings = <&mo>, <&kp>;
     #ifdef THUMB_FORGIVENESS
-    retro-tap; // tap on standalone hold
     #endif
   };
   stumb: thumb_layer_access_sticky_key_oneshot {
