@@ -11,5 +11,4 @@ MoErgo's ZMK fork to build it. It is not built by this repo's CI and is untested
 - Thumbs: the Corne's six thumb keys map to the Go60's six thumb-cluster keys.
   Space sits on the innermost right thumb key, where the thumb rests.
   The Corne has Space in the middle thumb key.
-- Gaming layers and the Factory layer are dropped. The home row hold positions
-  are remapped to Go60 positions.
+- Gaming is toggled from the Lower layer; the Factory layer is dropped. Hold-trigger positions are remapped to Go60 positions.

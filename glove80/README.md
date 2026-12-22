@@ -1,14 +1,17 @@
 # Glove80 keymap
 
-`glove80-qwerty.keymap` is Sunaku's Glorious Engrammer v52 (commit f3594ac of
-sunaku/glove80-keymaps) with QWERTY moved to layer 0 and Enthium to layer 3.
-Other layers are unchanged. Paste it into the Glove80 Layout Editor's
-"Custom ZMK" import, or build with MoErgo's firmware. It is not built by this
-repo's CI, which targets the Corne on upstream ZMK v0.3.0.
+`glove80.keymap` is the Corne layout laid onto the Glove80's 80 keys: the same
+finger positions, thumb layers (Function, Numbers, Movement, Symbols, Lower) and
+home row mods as `config/corne.keymap`. The extra keys are only shortcuts:
+F1-F10, the number row, arrows, Page Up/Down, brackets and Magic. Everything
+is also reachable the Corne way. Gaming and Age of Empires (taken from your
+export, with its `goToKing` macro) are toggled from the Lower layer.
 
-Thumbs: Space is on the innermost lower right thumb key (swapped with Sunaku's Page Down thumb key, which moved to the outer slot), on every layer.
+Space is on the innermost lower right thumb key, where you rest your thumb.
+On the Corne it stays on the middle thumb key.
 
-Carried over from your export: QWERTY first, `SPACE_FORGIVENESS`, `WORLD_USE_COMPOSE`,
-`ENFORCE_BILATERAL`, Linux (`'L'`), mouse keys off. The extra layouts from your export
-(Engrammer, Engram, Canary, Sturdy, Graphite, Gallium, Age of Empires) are not in v52,
-so they are not included.
+`reference-sunaku-v52-qwerty.keymap` is the untouched stock Sunaku v52 export
+(commit f3594ac of sunaku/glove80-keymaps) with QWERTY first and your settings.
+It is only a reference: its Emoji, World, Mouse and System layers were not carried over.
+
+Not built by this repo's CI, and untested on hardware.

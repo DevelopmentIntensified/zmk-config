@@ -25,7 +25,8 @@
 #define LAYER_Symbols 4
 #define LAYER_Function 5
 #define LAYER_Lower 6
-#define LAYER_Magic 7
+#define LAYER_Gaming 7
+#define LAYER_Magic 8
 
 &caps_word { continue-list = <UNDERSCORE BACKSPACE DELETE MINUS N1 N2 N3 N4 N5 N6 N7 N8 N9 N0>; };
 
@@ -314,10 +315,21 @@
             bindings = <
             &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-            &tog LAYER_Typing  &tog LAYER_Movement  &none  &tog LAYER_Numbers  &tog LAYER_Symbols  &tog LAYER_Function  &trans  &trans  &trans  &trans  &trans  &trans
+            &tog LAYER_Typing  &tog LAYER_Movement  &tog LAYER_Gaming  &tog LAYER_Numbers  &tog LAYER_Symbols  &tog LAYER_Function  &trans  &trans  &trans  &trans  &trans  &trans
             &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             &trans  &trans  &trans  &trans  &trans  &trans
             &trans  &trans  &trans  &trans  &to LAYER_Base  &trans
+            >;
+        };
+
+        layer_Gaming {
+            bindings = <
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            &kp TAB  &kp T  &kp Q  &kp W  &kp E  &kp R  &trans  &trans  &trans  &trans  &trans  &trans
+            &kp LSHFT  &kp G  &kp A  &kp S  &kp D  &kp F  &trans  &trans  &trans  &trans  &trans  &trans
+            &kp LCTRL  &kp LEFT_ALT  &kp Z  &kp X  &kp C  &kp V  &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans
+            &kp ESC  &kp SPACE  &kp BSLH  &trans  &to LAYER_Base  &trans
             >;
         };
 
