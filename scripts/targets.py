@@ -16,3 +16,4 @@ for r in rows:
     names.append({"name": name, "fork": r.get("fork", "upstream")})
     if "--json" not in sys.argv: print("|".join([r.get("fork", "upstream"), r["board"], r.get("shield") or "-", name, km, r.get("cmake-args", "")]))
 if "--json" in sys.argv: print(json.dumps(names))
+# CI builds cache the west workspace and ccache
