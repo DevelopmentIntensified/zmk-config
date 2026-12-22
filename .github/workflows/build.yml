@@ -30,11 +30,6 @@ jobs:
         with:
           path: .build/ws${{ matrix.target.fork == 'moergo' && '-moergo' || '' }}
           key: west-${{ matrix.target.fork }}-${{ hashFiles('config/west.yml') }}-${{ matrix.target.fork == 'moergo' && hashFiles('scripts/moergo-rev') || 'v0.3.0' }}
-      - uses: actions/cache@v4
-        with:
-          path: .build/ccache
-          key: ccache-${{ matrix.target.name }}-${{ github.sha }}
-          restore-keys: ccache-${{ matrix.target.name }}-
       - run: scripts/build.sh ${{ matrix.target.name }}
       - uses: actions/upload-artifact@v4
         with:
