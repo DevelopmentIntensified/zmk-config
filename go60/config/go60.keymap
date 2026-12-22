@@ -780,6 +780,11 @@
 //#define WORLD_HOST_AZERTY  // host computer is set to AZERTY locale
 //#define WORLD_SHIFT_NUMBER // apply Shift to type number row digits
 // TIP: Add more setting overrides here instead of editing them below.
+// Timing carried over from the user's own Glove80 export (v40 values that differ from v52 defaults).
+#define INDEX_HOLDING_TIME (TAPPING_RESOLUTION + 20)
+#define INDEX_STREAK_DECAY (TAPPING_RESOLUTION - 50)
+#define PINKY_HOLDING_TIME (TAPPING_RESOLUTION + 110)
+#define SPACE_HOLDING_TIME (TAPPING_RESOLUTION + 20)
 
 //////////////////////////////////////////////////////////////////////////////
 //
