@@ -10,7 +10,7 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IMAGE=zmkfirmware/zmk-build-arm:3.5-branch
-MOERGO_REV=ce69e85f585c724142aae37ddf8a7e019ff19e93   # moergo-sc/zmk main, 2026-10-01
+MOERGO_REV=$(cat "$REPO/scripts/moergo-rev")   # moergo-sc/zmk main as of 2026-10-01
 CLEAN=0; DOCKER=auto; ONLY=()
 for a in "$@"; do case $a in
   --clean) CLEAN=1;; --docker) DOCKER=1;; *) ONLY+=("$a");; esac; done
@@ -75,7 +75,9 @@ build() {
     cp "$B/out/$name/zephyr/zmk.uf2" "$REPO/firmware/$name.uf2"; echo "OK   $name"
   else echo "FAIL $name (full log: .build/$name.log)"; grep -E "error|Error|ERROR" "$B/$name.log" | head -20; return 1; fi
 }
-pids=(); rc=0
+command -v ccache >/dev/null && ccache -z >/dev/null
+SECONDS=0; pids=(); rc=0
 for j in "${JOBS[@]}"; do build "$j" & pids+=($!); done
 for p in "${pids[@]}"; do wait "$p" || rc=1; done
+echo "built in ${SECONDS}s"; command -v ccache >/dev/null && ccache -s | grep -iE "hit|miss" | head -4
 exit $rc

@@ -29,7 +29,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .build/ws${{ matrix.target.fork == 'moergo' && '-moergo' || '' }}
-          key: west-${{ matrix.target.fork }}-${{ hashFiles('config/west.yml', 'scripts/build.sh') }}
+          key: west-${{ matrix.target.fork }}-${{ hashFiles('config/west.yml') }}-${{ matrix.target.fork == 'moergo' && hashFiles('scripts/moergo-rev') || 'v0.3.0' }}
       - uses: actions/cache@v4
         with:
           path: .build/ccache
