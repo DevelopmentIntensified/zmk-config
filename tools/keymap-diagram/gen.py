@@ -120,8 +120,8 @@ def gl_geo():
     return g
 data={'boards':[
  {'id':'corne','name':'Corne (42 keys)','layers':corne,'geo':corne_geo(),'core':list(range(42)),'main':[40,38]},
- {'id':'go60','name':'Go60 (60 keys)','layers':go,'geo':go_geo(),'core':core_go,'main':[59,54]},
- {'id':'glove80','name':'Glove80 (80 keys)','layers':gl,'geo':gl_geo(),'core':core_gl,'main':[74,69]},
+ {'id':'go60','name':'Go60 (60 keys)','layers':go,'geo':json.load(open('geo_go60.json')),'core':core_go,'main':[59,54]},
+ {'id':'glove80','name':'Glove80 (80 keys)','layers':gl,'geo':json.load(open('geo_glove80.json')),'core':core_gl,'main':[74,69]},
 ]}
 json.dump(data,open('data.json','w'))
 print([ (b['id'],len(b['layers']),[l['name'] for l in b['layers']]) for b in data['boards']])

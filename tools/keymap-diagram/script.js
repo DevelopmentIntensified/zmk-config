@@ -29,12 +29,12 @@ function render(){
  const shown=new Set(b.layers[view].keys.map(k=>k.s)); $('legend').innerHTML='<span style="--c:#999;background:var(--core)">core key</span><span class="sw" style="--c:#999">extra key</span><span style="outline:3px solid var(--main);outline-offset:-2px;--c:#999">main thumb key</span>'+Object.keys(SRC).filter(s=>shown.has(s)).map(s=>`<span style="--c:${{corne:'#2e7d32',new:'#e8a100',moergo:'#7b1fa2',goexp:'#00897b',v52:'#8e24aa',export:'#0277bd',gaming:'#c2185b'}[s]}">${SRC[s]}</span>`).join('');
  $('state').textContent='Showing: '+(active.length?[...active].sort((a,b)=>a-b).map(i=>Lall[i].name).join(' + ')+' over '+Lall[view].name:Lall[view].name);
  const core=new Set(b.core),main=new Set(b.main);
- let mx=0,my=0;b.geo.forEach(([x,y])=>{mx=Math.max(mx,x);my=Math.max(my,y)});
+ let mx=0,my=0;b.geo.forEach(([x,y,r])=>{mx=Math.max(mx,x);my=Math.max(my,y)});
  const bdv=$('board');bdv.style.width=(mx*56+52)+'px';bdv.style.height=(my*56+54)+'px';bdv.innerHTML='';
  const bl=bd().id;
- b.geo.forEach(([x,y],i)=>{const li=effLayer(i),k=Lall[li].keys[i];const e=document.createElement('div');
+ b.geo.forEach(([x,y,r],i)=>{const li=effLayer(i),k=Lall[li].keys[i];const e=document.createElement('div');
   e.className='key'+(core.has(i)?'':' extra')+(main.has(i)?' main':'')+(k.t=='trans'?' trans':'')+(k.t=='none'?' none':'')+(i==sel?' sel':'')+(i==swapTo?' swapto':'');
-  e.dataset.s=k.s;e.dataset.pos=i;e.style.left=x*56+'px';e.style.top=y*56+'px';
+  e.dataset.s=k.s;e.dataset.pos=i;e.style.left=x*56+'px';e.style.top=y*56+'px';if(r)e.style.transform='rotate('+r+'deg)';
   const name=`${b.name.split(' (')[0]} · ${Lall[li].name} · pos ${i}`;e.setAttribute('aria-label',name);e.title=name;
   e.innerHTML=(k.t=='trans'?'<b>▽</b>':`<b>${lab(k.k)}</b>`)+(k.h?`<i>${lab(k.h)}</i>`:'')+(notes.some(n=>n.board==bl&&n.pos==i)?'<span class="dot" title="has your feedback"></span>':'');
   wire(e,i,k);bdv.append(e)});
