@@ -1,0 +1,5 @@
+description: Key event logger. Param 0 saves the last 20 events to flash, param 1 types the saved log.
+
+compatible: "zmk,behavior-klog"
+
+include: one_param.yaml
