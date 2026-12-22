@@ -9,7 +9,7 @@ MoErgo's ZMK fork to build it. It is not built by this repo's CI and is untested
 - Corne rows 1-3 are Go60 rows 2-4. Row 1 is a number row, and the extra
   row 5 has brackets, parentheses and Page Up/Down.
 - Thumbs: the Corne's six thumb keys map to the Go60's six thumb-cluster keys.
-  Space sits on the innermost right thumb key, where the thumb rests.
+  Space sits on the outermost right thumb key (nearest the finger columns), where the thumb rests, and Backspace is the mirror key on the left.
   The Corne has Space in the middle thumb key.
 - Gaming is toggled from the Lower layer; the Factory layer is dropped. Hold-trigger positions are remapped to Go60 positions.
 

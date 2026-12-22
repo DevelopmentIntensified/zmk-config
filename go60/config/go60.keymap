@@ -238,7 +238,7 @@
 
         leaveTyping {
             bindings = <&to LAYER_Base>;
-            key-positions = <55 56>;
+            key-positions = <54 55>;
             layers = <LAYER_Typing>;
         };
     };
@@ -253,7 +253,7 @@
             &caps_word  &HomeRowModLeft LEFT_GUI A  &HomeRowModLeft LEFT_ALT S  &HomeRowModLeft LEFT_CONTROL D  &home_row_mod_left_shift LSHIFT F  &plane LAYER_Typing G  &plane LAYER_Typing H  &home_row_mod_right_shift RIGHT_SHIFT J  &homeRowModRight RCTRL K  &homeRowModRight RIGHT_ALT L  &homeRowModRight RIGHT_GUI SEMICOLON  &kp SQT
             &mo LAYER_Magic  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mo LAYER_Magic
             &kp LBKT  &kp RBKT  &parang_left  &parang_right  &kp PG_UP  &kp PG_DN
-            &thumb LAYER_Function ESC  &thumb LAYER_Numbers BACKSPACE  &thumb LAYER_Movement DELETE  &thumb LAYER_Symbols SPACE  &thumb LAYER_Function TAB  &thumb LAYER_Lower ENTER
+            &thumb LAYER_Numbers BACKSPACE  &thumb LAYER_Movement DELETE  &thumb LAYER_Function ESC  &thumb LAYER_Function TAB  &thumb LAYER_Lower ENTER  &thumb LAYER_Symbols SPACE
             >;
         };
 
@@ -264,7 +264,7 @@
             &kp CAPS  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &kp APOS
             &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
             &trans  &trans  &trans  &trans  &trans  &trans
-            &kp ESCAPE  &kp BACKSPACE  &kp DEL  &kp SPACE  &kp TAB  &kp RET
+            &kp BACKSPACE  &kp DEL  &kp ESCAPE  &kp TAB  &kp RET  &kp SPACE
             >;
         };
 
@@ -275,7 +275,7 @@
             &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp LC(C)  &kp LEFT  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &none  &none
             &none  &none  &none  &none  &none  &kp LC(V)  &kp LC(F)  &kp HOME  &kp PG_UP  &kp PG_DN  &kp END  &none
             &trans  &trans  &trans  &trans  &trans  &trans
-            &none  &none  &to LAYER_Base  &kp LC(Z)  &kp TAB  &kp LC(Y)
+            &none  &to LAYER_Base  &none  &kp TAB  &kp LC(Y)  &kp LC(Z)
             >;
         };
 
@@ -286,7 +286,7 @@
             &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp J  &kp PLUS  &kp N4  &kp N5  &kp N6  &kp MINUS  &none
             &none  &parang_left  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &parang_right  &kp G  &kp STAR  &kp N1  &kp N2  &kp N3  &kp FSLH  &none
             &trans  &trans  &trans  &trans  &trans  &trans
-            &none  &none  &to LAYER_Base  &kp NUMBER_0  &kp EQUAL  &kp PERIOD
+            &none  &to LAYER_Base  &none  &kp EQUAL  &kp PERIOD  &kp NUMBER_0
             >;
         };
 
@@ -297,7 +297,7 @@
             &kp POUND  &kp CARET  &kp EQUAL  &kp MINUS  &kp DOLLAR  &kp ASTERISK  &kp SPACE  &kp RSHFT  &kp RCTRL  &kp RALT  &kp RGUI  &none
             &kp AT_SIGN  &parang_left  &kp LBKT  &kp RBKT  &parang_right  &commaperiod  &kp TAB  &kp W  &kp B  &none  &none  &none
             &trans  &trans  &trans  &trans  &trans  &trans
-            &kp PERCENT  &kp COLON  &kp SEMI  &trans  &to LAYER_Base  &none
+            &kp COLON  &kp SEMI  &kp PERCENT  &to LAYER_Base  &none  &trans
             >;
         };
 
@@ -308,7 +308,7 @@
             &none  &kp F5  &kp F6  &kp F7  &kp F8  &none  &none  &none  &none  &none  &none  &none
             &none  &kp F1  &kp F2  &kp F3  &kp F4  &none  &none  &none  &none  &none  &none  &none
             &trans  &trans  &trans  &trans  &trans  &trans
-            &none  &none  &none  &none  &to LAYER_Base  &none
+            &none  &none  &none  &to LAYER_Base  &none  &none
             >;
         };
 
@@ -319,7 +319,7 @@
             &tog LAYER_Typing  &tog LAYER_Movement  &tog LAYER_Gaming  &tog LAYER_Numbers  &tog LAYER_Symbols  &tog LAYER_Function  &trans  &trans  &trans  &trans  &trans  &trans
             &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             &trans  &trans  &trans  &trans  &trans  &trans
-            &trans  &trans  &trans  &trans  &to LAYER_Base  &trans
+            &trans  &trans  &trans  &to LAYER_Base  &trans  &trans
             >;
         };
 
@@ -330,7 +330,7 @@
             &kp LSHFT  &kp G  &kp A  &kp S  &kp D  &kp F  &trans  &trans  &trans  &trans  &trans  &trans
             &kp LCTRL  &kp LEFT_ALT  &kp Z  &kp X  &kp C  &kp V  &trans  &trans  &trans  &trans  &trans  &trans
             &trans  &trans  &trans  &trans  &trans  &trans
-            &kp ESC  &kp SPACE  &kp BSLH  &trans  &to LAYER_Base  &trans
+            &kp SPACE  &kp BSLH  &kp ESC  &to LAYER_Base  &trans  &trans
             >;
         };
 
