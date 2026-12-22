@@ -184,6 +184,7 @@
 #define LAYER_Mouse_slow 26
 #define LAYER_Mouse_fast 27
 #define LAYER_Mouse_warp 28
+#define LAYER_AoE LAYER_Colemak
 #define LAYER_Magic 29
 #define LAYER_TrackpadClick 30
 
@@ -10535,6 +10536,17 @@ macros {
     };
 };
 
+/* Age of Empires macro */
+/ {
+    macros {
+        goToKing: goToKing {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LCTRL>, <&kp LALT>, <&kp COMMA>;
+        };
+    };
+};
+
 /* Automatically generated keymap */
 / {
     keymap {
@@ -10552,14 +10564,14 @@ macros {
             >;
         };
 
-        layer_Colemak {
+        layer_AoE {
             bindings = <
-                &none                         &kp N1                         &kp N2                         &kp N3                         &kp N4  &kp N5                                                                                                                                                                     &kp N6                          &kp N7                          &kp N8                          &kp N9                          &kp N0                 &none
-                &none                          &kp Q                          &kp W                          &kp F                          &kp P   &kp G                                                                                                                                                                      &kp J                           &kp L                           &kp U                           &kp Y                        &kp SEMI             &kp MINUS
-            &kp EQUAL  &LeftPinky (A, LAYER_Colemak)  &LeftRingy (R, LAYER_Colemak)  &LeftMiddy (S, LAYER_Colemak)  &LeftIndex (T, LAYER_Colemak)   &kp D                                                                                                                                                                      &kp H  &RightIndex (N, LAYER_Colemak)  &RightMiddy (E, LAYER_Colemak)  &RightRingy (I, LAYER_Colemak)  &RightPinky (O, LAYER_Colemak)               &kp SQT
- &magic LAYER_Magic 0                          &kp Z                          &kp X                          &kp C                          &kp V   &kp B                                                                                                                                                                      &kp K                           &kp M                       &kp COMMA                         &kp DOT                        &kp FSLH  &magic LAYER_Magic 0
-                                                                       &parang_left                  &parang_right        &stumb LAYER_Emoji LSFT                                                                                                                                                                                            &stumb LAYER_World RSFT         &stumb LAYER_Lower LBKT                        &kp RBKT
-                                                                                                                                                           &thumb LAYER_Cursor ENTER  &thumb LAYER_Number TAB  &thumb LAYER_Function ESC  &thumb LAYER_System ENTER  &thumb LAYER_Mouse BACKSPACE  &thumb LAYER_Symbol SPACE
+                &trans  &kp F7  &kp N6  &kp N7  &kp N8  &kp N9  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &trans
+                &kp N0  &trans  &trans  &trans  &trans  &trans  &trans  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
+                &kp HOME  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp DOT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp COMMA  &kp LALT  &kp LCTRL  &kp PG_UP  &kp PG_DN  &goToKing
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -10809,7 +10821,7 @@ macros {
             bindings = <
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &tog LAYER_Typing  &tog LAYER_Cursor  &tog LAYER_Gaming  &tog LAYER_Number  &tog LAYER_Symbol  &tog LAYER_Function  &trans  &trans  &trans  &trans  &trans  &trans
+                &tog LAYER_Typing  &tog LAYER_Cursor  &tog LAYER_Gaming  &tog LAYER_Number  &tog LAYER_Symbol  &tog LAYER_Function  &tog LAYER_AoE  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &tog LAYER_Emoji  &tog LAYER_World  &trans  &tog LAYER_System
                 &trans  &trans  &trans  &to LAYER_QWERTY  &tog LAYER_Mouse  &trans

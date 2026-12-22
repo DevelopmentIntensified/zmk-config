@@ -92,6 +92,7 @@
 #define LAYER_Mouse_slow 28
 #define LAYER_Mouse_fast 29
 #define LAYER_Mouse_warp 30
+#define LAYER_AoE LAYER_Colemak
 #define LAYER_Magic 31
 
 /* To deal with the situation where there is no Lower layer, to keep &lower happy */
@@ -10736,6 +10737,17 @@ macros {
     };
 };
 
+/* Age of Empires macro */
+/ {
+    macros {
+        goToKing: goToKing {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LCTRL>, <&kp LALT>, <&kp COMMA>;
+        };
+    };
+};
+
 /* Automatically generated keymap */
 / {
     keymap {
@@ -10764,14 +10776,14 @@ macros {
             >;
         };
 
-        layer_Colemak {
+        layer_AoE {
             bindings = <
-                        &none                          &none                          &none                          &none                          &none                                                                                                                                                                                    &none                           &none                           &none                           &none                         &none
-                        &none                         &kp N1                         &kp N2                         &kp N3                         &kp N4  &kp N5                                                                                                                                           &kp N6                          &kp N7                          &kp N8                          &kp N9                          &kp N0                         &none
-                        &none                          &kp Q                          &kp W                          &kp F                          &kp P   &kp G                                                                                                                                            &kp J                           &kp L                           &kp U                           &kp Y                        &kp SEMI                     &kp MINUS
-                    &kp EQUAL  &LeftPinky (A, LAYER_Colemak)  &LeftRingy (R, LAYER_Colemak)  &LeftMiddy (S, LAYER_Colemak)  &LeftIndex (T, LAYER_Colemak)   &kp D                                                                                                                                            &kp H  &RightIndex (N, LAYER_Colemak)  &RightMiddy (E, LAYER_Colemak)  &RightRingy (I, LAYER_Colemak)  &RightPinky (O, LAYER_Colemak)                       &kp SQT
- &sticky_key_modtap LSFT LSFT                          &kp Z                          &kp X                          &kp C                          &kp V   &kp B      &thumb LAYER_Function ESC             &mo LAYER_Lower  &kp PG_UP    &thums_up  &thumb LAYER_Lower INSERT  &thumb LAYER_System ENTER   &kp K                           &kp M                       &kp COMMA                         &kp DOT                        &kp FSLH  &sticky_key_modtap RSFT RSFT
-         &magic LAYER_Magic 0                       &kp BSLH                   &parang_left                  &parang_right        &stumb LAYER_Emoji LSFT          &thumb LAYER_Cursor BACKSPACE  &thumb LAYER_Number DELETE  &kp PG_DN  &space LAYER_Symbol SPACE     &thumb LAYER_Mouse TAB  &thums_down                 &stumb LAYER_World RSFT                        &kp LBKT                        &kp RBKT                       &kp GRAVE          &magic LAYER_Magic 0
+                &kp F7  &kp N6  &kp N7  &kp N8  &kp N9  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
+                &kp N0  &trans  &trans  &trans  &trans  &trans  &trans  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
+                &kp HOME  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp DOT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp COMMA  &trans  &trans  &trans  &trans  &trans  &trans  &kp RSHFT  &kp RCTRL  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp LALT  &kp LCTRL  &kp PG_UP  &kp PG_DN  &goToKing  &trans  &trans  &kp F8  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -11033,7 +11045,7 @@ macros {
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &tog LAYER_Typing  &tog LAYER_Cursor  &tog LAYER_Gaming  &tog LAYER_Number  &tog LAYER_Symbol  &tog LAYER_Function  &trans  &trans  &trans  &trans  &trans  &trans
+                &tog LAYER_Typing  &tog LAYER_Cursor  &tog LAYER_Gaming  &tog LAYER_Number  &tog LAYER_Symbol  &tog LAYER_Function  &tog LAYER_AoE  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &tog LAYER_System  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &tog LAYER_Emoji  &trans  &trans  &trans  &to LAYER_QWERTY  &tog LAYER_Mouse  &trans  &tog LAYER_World  &trans  &trans  &trans  &trans
             >;
