@@ -1,5 +1,52 @@
+name: Build firmware
 on: [push, pull_request, workflow_dispatch]
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.m.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          echo "targets=$(python3 -c "
+          import yaml, json
+          d = yaml.safe_load(open('build.yaml'))
+          rows = list(d.get('include', []))
+          for b in d.get('board', []):
+              for s in d.get('shield', [None]): rows.append({'board': b, 'shield': s})
+          print(json.dumps([r.get('artifact-name') or '-'.join(x for x in (r.get('shield'), r['board']) if x) for r in rows]))
+          ")" >> "$GITHUB_OUTPUT"
+
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+    needs: matrix
+    runs-on: ubuntu-latest
+    container: zmkfirmware/zmk-build-arm:3.5-branch
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.matrix.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@v4
+      # The west workspace (ZMK + Zephyr + modules, ~1 GB) is only re-downloaded when west.yml changes.
+      - uses: actions/cache@v4
+        with:
+          path: .build/ws
+          key: west-${{ hashFiles('config/west.yml') }}
+      - uses: actions/cache@v4
+        with:
+          path: .build/ccache
+          key: ccache-${{ matrix.target }}-${{ github.sha }}
+          restore-keys: ccache-${{ matrix.target }}-
+      - run: scripts/build.sh ${{ matrix.target }}
+        env:
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: firmware/${{ matrix.target }}.uf2
