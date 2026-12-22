@@ -11033,7 +11033,7 @@ macros {
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &tog LAYER_Typing  &tog LAYER_Cursor  &tog LAYER_Gaming  &tog LAYER_Number  &tog LAYER_Symbol  &tog LAYER_Function  &tog LAYER_AoE  &trans  &trans  &trans  &trans  &trans
+                &tog LAYER_Typing  &tog LAYER_Cursor  &tog LAYER_Gaming  &tog LAYER_Number  &tog LAYER_Symbol  &tog LAYER_Function  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &to LAYER_QWERTY  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
