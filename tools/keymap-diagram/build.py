@@ -15,7 +15,7 @@ for b in d['boards']:
         L['kind']=kind
         for i,k in enumerate(L['keys']):
             if b['id']=='corne': k['s']='corne'
-            elif kind=='mixed': k['s']='corne' if i in core else 'new'
+            elif kind=='mixed': k['s']='v52' if k.get('v') else ('corne' if i in core else 'new')
             else: k['s']=kind if kind!='gaming' else ('gaming' if i in core else 'new')
     # Corne: mark the 3 edits as new
     if b['id']=='corne':

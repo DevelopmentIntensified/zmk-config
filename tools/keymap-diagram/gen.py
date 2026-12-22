@@ -14,10 +14,16 @@ def simplify(tok,names):
     def L(x):
         x=x.replace('LAYER_','')
         return names[int(x)] if x.isdigit() else x
+    if b in('LeftPinky','LeftRingy','LeftMiddy','LeftIndex','RightIndex','RightMiddy','RightRingy','RightPinky'):
+        key=' '.join(a).split(',')[0].strip('( ')
+        return {'k':key,'h':'home row mod','v':1}
     if b=='trans': return {'k':'','t':'trans'}
     if b=='none': return {'k':'','t':'none'}
     if b=='kp': return {'k':' '.join(a)}
-    if b in('thumb','c_thumb','plane','space_hold','layerchangehold','c_plane','c_space_hold','c_layerchangehold'): return {'k':a[1] if len(a)>1 else '','h':L(a[0])}
+    if b in('thumb','space','stumb','crumb'):
+        r={'k':a[1] if len(a)>1 else '','h':L(a[0]),'v':1}
+        return r
+    if b in('c_thumb','plane','space_hold','layerchangehold','c_plane','c_space_hold','c_layerchangehold'): return {'k':a[1] if len(a)>1 else '','h':L(a[0])}
     if b.lower().endswith(('homerowmodleft','homerowmodright','home_row_mod_left_shift','home_row_mod_right_shift')) or b in('HomeRowModLeft','homeRowModRight','home_row_mod_left_shift','home_row_mod_right_shift','c_HomeRowModLeft','c_homeRowModRight','c_home_row_mod_left_shift','c_home_row_mod_right_shift'): return {'k':a[1],'h':a[0]}
     if b in('mo','to','tog','sl'): return {'k':'','h':{'mo':'hold ','to':'go ','tog':'toggle ','sl':'sticky '}[b]+L(a[0]),'x':1}
     if b=='mkp': return {'k':a[0],'h':'mouse'}
