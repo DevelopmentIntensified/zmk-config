@@ -253,7 +253,7 @@
             &caps_word  &HomeRowModLeft LEFT_GUI A  &HomeRowModLeft LEFT_ALT S  &HomeRowModLeft LEFT_CONTROL D  &home_row_mod_left_shift LSHIFT F  &plane LAYER_Typing G  &plane LAYER_Typing H  &home_row_mod_right_shift RIGHT_SHIFT J  &homeRowModRight RCTRL K  &homeRowModRight RIGHT_ALT L  &homeRowModRight RIGHT_GUI SEMICOLON  &kp SQT
             &mo LAYER_Magic  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mo LAYER_Magic
             &kp LBKT  &kp RBKT  &parang_left  &parang_right  &kp PG_UP  &kp PG_DN
-            &thumb LAYER_Numbers BACKSPACE  &thumb LAYER_Movement DELETE  &thumb LAYER_Function ESC  &thumb LAYER_Function TAB  &thumb LAYER_Lower ENTER  &thumb LAYER_Symbols SPACE
+            &thumb LAYER_Movement BACKSPACE  &thumb LAYER_Numbers DELETE  &thumb LAYER_Function ESC  &thumb LAYER_Function TAB  &thumb LAYER_Lower ENTER  &thumb LAYER_Symbols SPACE
             >;
         };
 

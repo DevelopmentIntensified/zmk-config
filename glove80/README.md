@@ -7,7 +7,7 @@ F1-F10, the number row, arrows, Page Up/Down, brackets and Magic. Everything
 is also reachable the Corne way. Gaming and Age of Empires (taken from your
 export, with its `goToKing` macro) are toggled from the Lower layer.
 
-Space is on the outermost lower right thumb key (nearest the finger columns), where it was in your export, with Backspace as the mirror key on the left. Both hold a layer: Space holds Symbols, Backspace holds Numbers.
+Space is on the outermost lower right thumb key (nearest the finger columns), where it was in your export, with Backspace as the mirror key on the left. Both hold a layer: Space holds Symbols, Backspace holds Movement (as in your export) and Delete holds Numbers.
 On the Corne it stays on the middle thumb key.
 
 `glove80-sunaku-extras.keymap` is the full Sunaku v52 keymap with the Corne core laid over it: the Corne layers replace v52's QWERTY, Typing, Cursor, Number, Symbol, Function, Lower and Gaming layers, and Sunaku's Emoji, World, Mouse and System layers stay (reachable from the Lower layer's toggles, and from his own keys). Mouse keys are on, so the firmware needs the HID_POINTING override. Corne behaviors are renamed with a `c_` prefix to avoid clashes. Age of Empires is not in it. Use `glove80.keymap` if this one doesn't build.
