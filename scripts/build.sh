@@ -29,14 +29,16 @@ mapfile -t JOBS < <(python3 "$REPO/scripts/targets.py" "$REPO")
 want() { [ ${#ONLY[@]} -eq 0 ] && return 0; for o in "${ONLY[@]}"; do [ "$o" = "$1" ] && return 0; done; return 1; }
 need_fork() { for j in "${JOBS[@]}"; do IFS='|' read -r f _ _ n _ _ <<<"$j"; [ "$f" = "$1" ] && want "$n" && return 0; done; return 1; }
 
+# registers Zephyr with CMake (lives in $HOME, so it is not part of the cached workspace) and installs python deps
+prep() { west zephyr-export >/dev/null; pip install -q -r zephyr/scripts/requirements-base.txt pyelftools 2>/dev/null || true; }
 setup_upstream() {  # upstream ZMK, pinned by config/west.yml
   local ws="$B/ws"; mkdir -p "$ws/config"
   if ! cmp -s "$REPO/config/west.yml" "$ws/config/west.yml" || [ ! -d "$ws/zmk" ]; then
     cp "$REPO/config/west.yml" "$ws/config/west.yml"; cd "$ws"
     [ -d .west ] || west init -l config
-    west update --fetch-opt=--filter=tree:0; west zephyr-export
-    pip install -q -r zephyr/scripts/requirements-base.txt pyelftools 2>/dev/null || true
+    west update --fetch-opt=--filter=tree:0
   fi
+  cd "$ws"; prep
 }
 setup_moergo() {  # MoErgo fork, pinned by MOERGO_REV above
   local ws="$B/ws-moergo"
@@ -44,10 +46,10 @@ setup_moergo() {  # MoErgo fork, pinned by MOERGO_REV above
     rm -rf "$ws"; mkdir -p "$ws/zmk"; cd "$ws/zmk"
     git init -q; git fetch -q --depth 1 https://github.com/moergo-sc/zmk "$MOERGO_REV"; git checkout -q FETCH_HEAD
     cd "$ws"; mkdir .west; printf "[manifest]\npath = zmk\nfile = app/west.yml\n" > .west/config
-    west update --fetch-opt=--filter=tree:0; west zephyr-export
-    pip install -q -r zephyr/scripts/requirements-base.txt pyelftools 2>/dev/null || true
+    west update --fetch-opt=--filter=tree:0
     touch ".rev-$MOERGO_REV"
   fi
+  cd "$ws"; prep
 }
 need_fork upstream && setup_upstream
 need_fork moergo && setup_moergo
