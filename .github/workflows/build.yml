@@ -1,5 +1,37 @@
+name: Build firmware
 on: [push, pull_request, workflow_dispatch]
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.m.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "targets=$(python3 scripts/targets.py . --json)" >> "$GITHUB_OUTPUT"
+
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+    needs: matrix
+    runs-on: ubuntu-latest
+    container: zmkfirmware/zmk-build-arm:3.5-branch
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.matrix.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@v4
+      # The west workspace (ZMK + Zephyr + modules, ~1 GB) is only re-downloaded when west.yml changes.
+      - uses: actions/cache@v4
+        with:
+          path: .build/ws${{ matrix.target.fork == 'moergo' && '-moergo' || '' }}
+          key: west-${{ matrix.target.fork }}-${{ hashFiles('config/west.yml') }}-${{ matrix.target.fork == 'moergo' && hashFiles('scripts/moergo-rev') || 'v0.3.0' }}
+      - run: scripts/build.sh ${{ matrix.target.name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target.name }}
+          path: firmware/${{ matrix.target.name }}*.uf2
