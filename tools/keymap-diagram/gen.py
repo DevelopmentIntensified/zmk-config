@@ -28,6 +28,9 @@ def simplify(tok,names):
     if b.startswith('parang') or b.endswith('parang_left') or b.endswith('parang_right'): return {'k':'( <' if 'left' in b else ') >'}
     if b in('bootloader','sys_reset'): return {'k':b}
     if b.startswith('c_'): b=b[2:]
+    if b.startswith('emoji_'): return {'k':b[6:].replace('_',' '),'h':'emoji'}
+    if b.startswith('world_'): return {'k':b[6:].replace('_',' '),'h':'world'}
+    if b in('sk','sks'): return {'k':'sticky '+' '.join(a)}
     return {'k':b+(' '+' '.join(a) if a else '')}
 # --- corne
 cl=layers_of('config/corne.keymap')
@@ -44,12 +47,22 @@ def mp_gl(i):
         if r<2: return 22+12*r+col
         return 46+col if col<6 else 58+col-6
     return 69+i-36
+SHOW=['QWERTY','Typing','Cursor','Number','Symbol','Function','Lower','Gaming','AoE','Mouse','TrackpadClick','Emoji','World','System','Magic','Factory']
+NICE={'QWERTY':'Base','Cursor':'Movement','Number':'Numbers','Symbol':'Symbols','TrackpadClick':'Trackpad click','Mouse':'Mouse keys'}
 def board(path,N,core):
     ls=layers_of(path); names=[n for n,_ in ls]
     out=[]
     for n,t in ls:
+        if n not in SHOW: continue
         assert len(t)==N,(n,len(t))
-        out.append({'name':n,'keys':[simplify(x,names) for x in t]})
+        out.append({'name':NICE.get(n,n),'raw':n,'keys':[simplify(x,names) for x in t]})
+    out.sort(key=lambda L:SHOW.index(L['raw']))
+    for L in out:
+        for k in L['keys']:
+            if 'h' in k:
+                for a,bn in NICE.items():
+                    k['h']=re.sub(r'\b%s\b'%a,bn,k['h'])
+    out.sort(key=lambda L:SHOW.index(L['raw']))
     return out
 go=board('go60/config/go60.keymap',60,mp_go)
 gl=board('glove80/glove80.keymap',80,mp_gl)
@@ -101,7 +114,7 @@ def gl_geo():
     return g
 data={'boards':[
  {'id':'corne','name':'Corne (42 keys)','layers':corne,'geo':corne_geo(),'core':list(range(42)),'main':[40,38]},
- {'id':'go60','name':'Go60 (60 keys)','layers':go,'geo':go_geo(),'core':core_go,'main':[58,55]},
+ {'id':'go60','name':'Go60 (60 keys)','layers':go,'geo':go_geo(),'core':core_go,'main':[59,54]},
  {'id':'glove80','name':'Glove80 (80 keys)','layers':gl,'geo':gl_geo(),'core':core_gl,'main':[74,69]},
 ]}
 json.dump(data,open('data.json','w'))
