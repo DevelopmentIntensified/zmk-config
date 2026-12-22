@@ -10,7 +10,7 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IMAGE=zmkfirmware/zmk-build-arm:3.5-branch
-MOERGO_REV=$(cat "$REPO/scripts/moergo-rev")   # moergo-sc/zmk main as of 2026-10-01
+MOERGO_REV=$(cat "$REPO/scripts/moergo-rev")   # moergo-sc/zmk tag v26.09 (latest release)
 CLEAN=0; DOCKER=auto; ONLY=()
 for a in "$@"; do case $a in
   --clean) CLEAN=1;; --docker) DOCKER=1;; *) ONLY+=("$a");; esac; done
