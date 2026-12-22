@@ -33,12 +33,12 @@ include:
     keymap: glove80/glove80.keymap
   - fork: moergo
     board: glove80_lh
-    artifact-name: glove80-sunaku-extras-lh
-    keymap: glove80/glove80-sunaku-extras.keymap
+    artifact-name: glove80-lean-lh
+    keymap: glove80/glove80-lean.keymap
   - fork: moergo
     board: glove80_rh
-    artifact-name: glove80-sunaku-extras-rh
-    keymap: glove80/glove80-sunaku-extras.keymap
+    artifact-name: glove80-lean-rh
+    keymap: glove80/glove80-lean.keymap
   - fork: moergo
     board: go60_lh
     artifact-name: go60-lh
