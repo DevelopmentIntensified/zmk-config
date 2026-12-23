@@ -622,7 +622,7 @@
 
 /* Input Listeners */
 &cirque_lh_listener {
-    input-processors = <&zip_xy_scaler 11 12>, <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>, <&zip_xy_to_scroll_mapper>, <&zip_click_to_right_click_mapper>, <&zip_temp_layer LAYER_TrackpadClick 300>;
+    input-processors = <&zip_xy_scaler 11 24>, <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>, <&zip_xy_to_scroll_mapper>, <&zip_click_to_right_click_mapper>, <&zip_temp_layer LAYER_TrackpadClick 300>;
 };
 
 &cirque_rh_listener {
@@ -10535,7 +10535,7 @@ macros {
 
         c_leaveTyping {
             bindings = <&to LAYER_QWERTY>;
-            key-positions = <54 55>;
+            key-positions = <55 56>;
             layers = <LAYER_Typing>;
         };
     };
@@ -10564,8 +10564,8 @@ macros {
                 &kp GRAVE  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp MINUS
                 &caps_word  &LeftPinky (A, LAYER_QWERTY)  &LeftRingy (S, LAYER_QWERTY)  &LeftMiddy (D, LAYER_QWERTY)  &LeftIndex (F, LAYER_QWERTY)  &c_plane LAYER_Typing G  &c_plane LAYER_Typing H  &RightIndex (J, LAYER_QWERTY)  &RightMiddy (K, LAYER_QWERTY)  &RightRingy (L, LAYER_QWERTY)  &RightPinky (SEMI, LAYER_QWERTY)  &kp SQT
                 &magic LAYER_Magic 0  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &magic LAYER_Magic 0
-                &kp LBKT  &kp RBKT  &c_parang_left  &c_parang_right  &kp PG_UP  &kp PG_DN
-                &thumb LAYER_Cursor BACKSPACE  &thumb LAYER_Number DELETE  &thumb LAYER_Function ESC  &thumb LAYER_Function TAB  &thumb LAYER_Lower ENTER  &space LAYER_Symbol SPACE
+                &kp LBKT  &kp RBKT  &thumb LAYER_Number BACKSPACE  &space LAYER_Symbol SPACE  &kp PG_UP  &kp PG_DN
+                &thumb LAYER_Function ESC  &thumb LAYER_Number BACKSPACE  &thumb LAYER_Cursor DELETE  &thumb LAYER_Function TAB  &space LAYER_Symbol SPACE  &thumb LAYER_Lower ENTER
             >;
         };
 
@@ -10598,7 +10598,7 @@ macros {
                 &kp CAPS  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &kp APOS
                 &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
                 &trans  &trans  &trans  &trans  &trans  &trans
-                &kp BACKSPACE  &kp DEL  &kp ESCAPE  &kp TAB  &kp RET  &kp SPACE
+                &kp ESCAPE  &kp BACKSPACE  &kp DEL  &kp TAB  &kp SPACE  &kp RET
             >;
         };
 
@@ -10708,7 +10708,7 @@ macros {
                 &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp LC(C)  &kp LEFT  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &none  &none
                 &none  &none  &none  &none  &none  &kp LC(V)  &kp LC(F)  &kp HOME  &kp PG_UP  &kp PG_DN  &kp END  &none
                 &trans  &trans  &trans  &trans  &trans  &trans
-                &none  &to LAYER_QWERTY  &none  &kp TAB  &kp LC(Y)  &kp LC(Z)
+                &none  &none  &to LAYER_QWERTY  &kp TAB  &kp LC(Z)  &kp LC(Y)
             >;
         };
 
@@ -10719,7 +10719,7 @@ macros {
                 &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp J  &kp PLUS  &kp N4  &kp N5  &kp N6  &kp MINUS  &none
                 &none  &c_parang_left  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &c_parang_right  &kp G  &kp STAR  &kp N1  &kp N2  &kp N3  &kp FSLH  &none
                 &trans  &trans  &trans  &trans  &trans  &trans
-                &none  &to LAYER_QWERTY  &none  &kp EQUAL  &kp PERIOD  &kp NUMBER_0
+                &none  &none  &to LAYER_QWERTY  &kp EQUAL  &kp NUMBER_0  &kp PERIOD
             >;
         };
 
@@ -10752,7 +10752,7 @@ macros {
                 &kp POUND  &kp CARET  &kp EQUAL  &kp MINUS  &kp DOLLAR  &kp ASTERISK  &kp SPACE  &kp RSHFT  &kp RCTRL  &kp RALT  &kp RGUI  &none
                 &kp AT_SIGN  &c_parang_left  &kp LBKT  &kp RBKT  &c_parang_right  &c_commaperiod  &kp TAB  &kp W  &kp B  &none  &none  &none
                 &trans  &trans  &trans  &trans  &trans  &trans
-                &kp COLON  &kp SEMI  &kp PERCENT  &to LAYER_QWERTY  &none  &trans
+                &kp PERCENT  &kp COLON  &kp SEMI  &to LAYER_QWERTY  &trans  &none
             >;
         };
 
