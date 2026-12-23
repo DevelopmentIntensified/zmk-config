@@ -120,7 +120,7 @@ def gl_geo():
     return g
 data={'boards':[
  {'id':'corne','name':'Corne (42 keys)','layers':corne,'geo':corne_geo(),'core':list(range(42)),'main':[40,38]},
- {'id':'go60','name':'Go60 (60 keys)','layers':go,'geo':json.load(open('geo_go60.json')),'core':core_go,'main':[58,55,51,50]},
+ {'id':'go60','name':'Go60 (60 keys)','layers':go,'geo':json.load(open('geo_go60.json')),'core':core_go,'main':[58,55,50]},
  {'id':'glove80','name':'Glove80 (80 keys)','layers':gl,'geo':json.load(open('geo_glove80.json')),'core':core_gl,'main':[74,69]},
 ]}
 json.dump(data,open('data.json','w'))

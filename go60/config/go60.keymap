@@ -10564,7 +10564,7 @@ macros {
                 &kp GRAVE  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp MINUS
                 &caps_word  &LeftPinky (A, LAYER_QWERTY)  &LeftRingy (S, LAYER_QWERTY)  &LeftMiddy (D, LAYER_QWERTY)  &LeftIndex (F, LAYER_QWERTY)  &c_plane LAYER_Typing G  &c_plane LAYER_Typing H  &RightIndex (J, LAYER_QWERTY)  &RightMiddy (K, LAYER_QWERTY)  &RightRingy (L, LAYER_QWERTY)  &RightPinky (SEMI, LAYER_QWERTY)  &kp SQT
                 &magic LAYER_Magic 0  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &magic LAYER_Magic 0
-                &kp LBKT  &kp RBKT  &thumb LAYER_Number BACKSPACE  &space LAYER_Symbol SPACE  &kp PG_UP  &kp PG_DN
+                &kp LBKT  &kp RBKT  &thumb LAYER_Number BACKSPACE  &kp LGUI  &kp PG_UP  &kp PG_DN
                 &thumb LAYER_Function ESC  &thumb LAYER_Number BACKSPACE  &thumb LAYER_Cursor DELETE  &thumb LAYER_Function TAB  &space LAYER_Symbol SPACE  &thumb LAYER_Lower ENTER
             >;
         };
