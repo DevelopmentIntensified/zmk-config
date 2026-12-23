@@ -187,6 +187,7 @@
 #define LAYER_AoE LAYER_Colemak
 #define LAYER_Magic 29
 #define LAYER_TrackpadClick 30
+#define LAYER_AoE2 31
 
 /* To deal with the situation where there is no Lower layer, to keep &lower happy */
 #ifndef LAYER_Lower
@@ -10570,12 +10571,12 @@ macros {
 
         layer_AoE {
             bindings = <
-                &trans  &kp F7  &kp N6  &kp N7  &kp N8  &kp N9  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &trans
-                &kp N0  &trans  &trans  &trans  &trans  &trans  &trans  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
-                &kp HOME  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp N0  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp HOME  &kp A  &kp S  &kp D  &kp F  &kp G  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp DOT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp COMMA  &kp LALT  &kp LCTRL  &kp PG_UP  &kp PG_DN  &goToKing
-                &trans  &trans  &trans  &trans  &trans  &trans
+                &kp LSHFT  &kp LCTRL  &thumb LAYER_AoE2 ESCAPE  &trans  &trans  &trans
             >;
         };
 
@@ -10895,6 +10896,17 @@ macros {
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans
                 &mkp RCLK  &mkp MCLK  &mkp LCLK  &mkp LCLK  &mkp MCLK  &mkp RCLK
+            >;
+        };
+
+        layer_AoE2 {
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 

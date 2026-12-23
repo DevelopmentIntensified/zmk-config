@@ -53,8 +53,8 @@ def mp_gl(i):
         if r<2: return 22+12*r+col
         return 46+col if col<6 else 58+col-6
     return 69+i-36
-SHOW=['QWERTY','Typing','Cursor','Number','Symbol','Function','Lower','Gaming','AoE','Mouse','TrackpadClick','Emoji','World','System','Magic','Factory']
-NICE={'QWERTY':'Base','Cursor':'Movement','Number':'Numbers','Symbol':'Symbols','TrackpadClick':'Trackpad click','Mouse':'Mouse keys'}
+SHOW=['QWERTY','Typing','Cursor','Number','Symbol','Function','Lower','Gaming','AoE','AoE2','Mouse','TrackpadClick','Emoji','World','System','Magic','Factory']
+NICE={'QWERTY':'Base','Cursor':'Movement','Number':'Numbers','Symbol':'Symbols','TrackpadClick':'Trackpad click','Mouse':'Mouse keys','AoE2':'AoE second layer'}
 def board(path,N,core):
     ls=layers_of(path); names=[n for n,_ in ls]
     out=[]

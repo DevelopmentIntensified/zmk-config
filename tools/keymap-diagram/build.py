@@ -10,7 +10,7 @@ for b in d['boards']:
             kind='corne'
         elif n in('Magic','Factory','Emoji','World','System','Mouse keys'): kind='v52'
         elif n=='Trackpad click': kind='new'
-        elif n=='AoE': kind='export'
+        elif n in('AoE','AoE2'): kind='export'
         elif n=='Gaming': kind='gaming'
         L['kind']=kind
         for i,k in enumerate(L['keys']):
