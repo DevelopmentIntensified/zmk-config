@@ -162,8 +162,8 @@
             bindings = <
 &kp GRAVE   &kp Q                       &kp W                       &kp E                           &kp R                              &kp T              &kp Y         &kp U                                    &kp I                     &kp O                         &kp P                                 &kp MINUS
 &caps_word  &HomeRowModLeft LEFT_GUI A  &HomeRowModLeft LEFT_ALT S  &HomeRowModLeft LEFT_CONTROL D  &home_row_mod_left_shift LSHIFT F  &plane 1 G         &plane 1 H    &home_row_mod_right_shift RIGHT_SHIFT J  &homeRowModRight RCTRL K  &homeRowModRight RIGHT_ALT L  &homeRowModRight RIGHT_GUI SEMICOLON  &kp SQT
-&mo 9       &kp Z                       &kp X                       &kp C                           &kp V                              &kp B              &kp N         &kp M                                    &kp COMMA                 &kp DOT                       &kp FSLH                              &mo 9
-                                                                    &thumb 7 ESC                    &thumb 5 BACKSPACE                 &thumb 2 DELETE    &thumb 7 TAB  &thumb 6 SPACE                           &thumb 8 ENTER
+&mo 7       &kp Z                       &kp X                       &kp C                           &kp V                              &kp B              &kp N         &kp M                                    &kp COMMA                 &kp DOT                       &kp FSLH                              &mo 7
+                                                                    &thumb 5 ESC                    &thumb 3 BACKSPACE                 &thumb 2 DELETE    &thumb 5 TAB  &thumb 4 SPACE                           &thumb 6 ENTER
             >;
         };
 
@@ -178,30 +178,14 @@
 
         Movement {
             bindings = <
-&none  &none     &none     &none      &none      &kp LC(X)    &none      &none           &none         &none      &none    &none
+&none  &kp LC(A)  &none     &none      &none      &kp LC(X)    &none      &kp LC(LEFT)    &kp LC(RIGHT) &none      &none    &none
 &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp LC(C)    &kp LEFT   &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &none    &none
 &none  &none     &none     &none      &none      &kp LC(V)    &kp LC(F)  &kp HOME        &kp PG_UP     &kp PG_DN  &kp END  &none
-                           &none      &none      &tog 0       &kp TAB    &kp LC(Z)       &kp LC(Y)
+                           &none      &none      &to 0       &kp TAB    &kp LC(Z)       &kp LC(Y)
             >;
         };
 
-        Gaming {
-            bindings = <
-&kp TAB    &kp T         &kp Q  &kp W    &kp E      &kp R       &trans  &trans  &trans  &trans  &trans  &trans
-&kp LSHFT  &kp G         &kp A  &kp S    &kp D      &kp F       &trans  &trans  &trans  &trans  &trans  &trans
-&kp LCTRL  &kp LEFT_ALT  &kp Z  &kp X    &kp C      &kp V       &trans  &trans  &trans  &trans  &trans  &trans
-                                &kp ESC  &kp SPACE  &kp BSLH    &to 0   &trans  &trans
-            >;
-        };
 
-        Gaming2 {
-            bindings = <
-&trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4   &kp NUMBER_5    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &kp NUMBER_6  &kp N7        &kp N8        &kp N9         &kp N0          &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans        &kp PERIOD    &kp COMMA     &kp SEMICOLON  &kp B           &trans  &trans  &trans  &trans  &trans  &trans
-                                    &trans        &trans         &trans          &trans  &trans  &trans
-            >;
-        };
 
         Numbers {
             bindings = <
@@ -233,7 +217,7 @@
         Lower {
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&tog 1  &tog 2  &tog 3  &tog 5  &tog 6  &tog 7    &trans  &trans  &trans  &trans  &trans  &trans
+&tog 1  &tog 2  &trans  &tog 3  &tog 4  &tog 5    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
                         &trans  &trans  &trans    &to 0   &trans  &trans
             >;
@@ -242,7 +226,7 @@
         Magic {
             bindings = <
 &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &bt BT_SEL 4     &bt BT_CLR         &bt BT_CLR_ALL  &none        &none              &none  &none  &none
-&out OUT_TOG  &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG    &bl BL_TOG      &bl BL_INC   &ext_power EP_TOG  &none  &none  &none
+&out OUT_TOG  &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG    &bl BL_TOG      &bl BL_INC   &ext_power EP_TOG  &ext_power EP_ON  &none  &none
 &none         &rgb_ug RGB_SPD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD  &rgb_ug RGB_EFF    &bl BL_CYCLE    &bl BL_DEC   &none              &none  &none  &to 0
                                                 &none            &bootloader      &sys_reset         &sys_reset      &bootloader  &none
             >;

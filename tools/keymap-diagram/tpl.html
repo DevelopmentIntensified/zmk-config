@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Merged keymap diagrams: Corne, Go60, Glove80</title>
+<meta name="claude:search" content="Interactive diagrams of one keyboard layout on three boards: a 42-key Corne, a 60-key Go60 and an 80-key Glove80. Pick a board and a layer to see each key's tap and hold action, which keys are extras, and where each key came from. Comment on any key to leave feedback.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f5f1;--ink:#1d1d1b;--mut:#6a675f;--card:#fff;--line:#d9d6cc;--core:#fff;--extra:#fff3d6;--main:#1a73e8}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--ink:#ecebe6;--mut:#a09d94;--card:#1f1f1c;--line:#3a3935;--core:#26261f;--extra:#4a3d17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+p{margin:6px 0}.mut{color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+button.t{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+button.t[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+.board{position:relative;margin:0 auto}
+.key{position:absolute;width:50px;height:50px;border:1px solid var(--line);border-bottom-width:4px;border-radius:7px;background:var(--core);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.1;text-align:center;cursor:pointer;padding:1px;overflow:hidden}
+.key b{font-weight:600;font-size:12px;max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.key i{font-style:normal;font-size:9px;color:var(--mut);max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.key.extra{background:var(--extra)}
+.key.main{outline:3px solid var(--main);outline-offset:1px}
+.key.trans{opacity:.35}.key.none b{opacity:.3}
+.key.sel{box-shadow:0 0 0 3px #d93025}
+.key[data-s=corne]{border-bottom-color:#2e7d32}.key[data-s=new]{border-bottom-color:#e8a100}
+.key[data-s=moergo]{border-bottom-color:#7b1fa2}.key[data-s=export]{border-bottom-color:#0277bd}.key[data-s=gaming]{border-bottom-color:#c2185b}.key[data-s=v52]{border-bottom-color:#8e24aa}.key[data-s=goexp]{border-bottom-color:#00897b}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line);border-bottom:4px solid var(--c)}
+.key.hit{box-shadow:0 0 0 3px #1a8f3c;transition:box-shadow .1s}
+.key.trig::before{content:'▸ 'attr(data-leads);position:absolute;top:1px;left:2px;right:2px;font-size:8px;line-height:1;color:#fff;background:#5b6770;border-radius:3px;padding:1px 2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}
+.reach{margin:4px 0 0 18px;padding:0;font-size:13px}
+.key .dot{position:absolute;top:2px;right:3px;width:8px;height:8px;border-radius:50%;background:#d93025}
+.key.swapto{box-shadow:0 0 0 3px #7b1fa2}
+.key.ghost{opacity:.5;border-style:dashed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.bar .pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 10px;font-size:13px}
+textarea{width:100%;min-height:60px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;display:none;max-width:90vw;z-index:9}
+.fb{border-top:1px solid var(--line);padding:6px 0;display:flex;gap:8px;justify-content:space-between;font-size:14px}
+button.s{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}
+.sw{background:var(--extra)}
+#info{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px;min-height:64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
+ul{margin:6px 0 6px 20px;padding:0}
+</style>
+</head>
+<body>
+<main>
+<h1>One keyboard layout, three boards</h1>
+<p class="mut">Corne (42 keys), Go60 (60 keys) and Glove80 (80 keys). Pick a board and a layer. Click a key to see what it does and where it came from.</p>
+<p><strong>Try it like a keyboard:</strong> press and hold a thumb key (or any key that shows a layer name) to see that layer while you hold it. Let go and it returns. A quick click is a tap. <em>go</em> keys switch layer, <em>toggle</em> keys stay on until clicked again. Type on your PC keyboard and the matching key lights up; if that character is on another layer, you are told which one.</p>
+<p><strong>Leaving feedback, two ways:</strong> (1) <b>notes on a key</b>: click a key, then use the box that appears under the diagram. You can also suggest a swap of two keys. These are saved on the page, and the button at the bottom copies them all to paste into the chat. (2) Page comments, as before: select any text, or click a key and then use the comment control on this page, and write what you want changed. Start the comment with the key's name shown below the diagram. Claude reads those comments.</p>
+
+<div class="tabs" id="boards" role="group" aria-label="Board"></div>
+<div class="tabs" id="layers" role="group" aria-label="Layer"></div>
+<div class="legend" id="legend"></div>
+<div class="stage"><div class="board" id="board"></div></div>
+<div class="bar"><span class="pill" id="state"></span><button class="s" id="reset">Reset to base layer</button></div>
+<div id="info" aria-live="polite">Click a key.</div>
+<div class="card" id="fbBox" hidden>
+ <strong id="fbTitle"></strong>
+ <textarea id="fbText" placeholder="What should change on this key, or what feels wrong?"></textarea>
+ <div class="bar"><button class="s" id="fbSave">Save note</button><button class="s" id="fbSwap">Suggest swapping with another key…</button><span class="mut" id="fbHint"></span></div>
+</div>
+<div class="card"><strong>Your feedback so far</strong> <span class="mut" id="fbStore"></span>
+ <div id="fbList" class="mut">Nothing yet.</div>
+ <div class="bar"><button class="s" id="fbCopy">Copy all feedback</button><span class="mut">Paste it into the chat with Claude.</span></div>
+</div>
+<div id="toast" role="status"></div>
+<div class="card" id="layerNote"></div>
+
+<h2>How this was put together</h2>
+<div class="card">
+<p><strong>The design rule.</strong> The Corne layout is the core. Every Corne key, layer and thumb hold sits in the same finger position on the Go60 and Glove80. Extra keys on the bigger boards (shaded yellow) are shortcuts only, so everything is still reachable the Corne way. Gaming exists only on the bigger boards.</p>
+<p><strong>Colored bar under each key = where it came from:</strong></p>
+<ul>
+<li><span style="color:#2e7d32">Green</span>: your own Corne keymap (<code>config/corne.keymap</code>): home row mods, thumb holds, the Numbers, Symbols, Function, Movement and Lower layers.</li>
+<li><span style="color:#e8a100">Amber</span>: new in this merge: extra keys on the bigger boards, the Lower-layer toggles that open Emoji, World, System and Mouse, the Trackpad click layer, and three Movement keys on the Corne.</li>
+<li><span style="color:#8e24aa">Violet</span>: Sunaku's v52: the Emoji, World, System and Mouse keys layers, Magic and Factory (unchanged), and the home row mods and thumb behaviors on the Base layer of the Go60 and Glove80.</li>
+<li><span style="color:#c2185b">Pink</span>: your old Corne Gaming layer, now only on the Go60 and Glove80.</li>
+<li><span style="color:#0277bd">Blue</span>: your Glove80 export's Age of Empires layer.</li>
+</ul>
+<p><strong>The Go60 file.</strong> It starts from the Go60 build of Sunaku's v52 that you sent as "example" (v52 fitted to the Go60's 60 keys). All of v52's behaviors and macros stay: Emoji and World typing, keyboard mouse keys, the system layer, per-finger home row mod machinery. I changed: QWERTY is layer 0 and the OS setting is Linux (one line, <code>OPERATING_SYSTEM</code>, near the top of the keymap); 8 layers (Base, Typing, Movement, Numbers, Symbols, Function, Lower, Gaming) are replaced by the Corne versions laid onto the Go60's keys; the Lower layer gets toggles for Emoji, World, System and Mouse; and the Trackpad click layer is added, with the left trackpad speed, invert and scroll settings taken from your own Go60 export. v52's Colemak and macOS layers are still in the file, since its machinery refers to them, but I removed every key that switches to them.</p>
+<p><strong>The Glove80 file.</strong> The same idea, starting from the stock v52 Glove80 keymap: QWERTY first, 8 layers replaced by the Corne versions, the same four toggles on Lower, and Linux. The keys that switched to Dvorak, Colemak, Enthium and macOS are removed. A smaller file without v52's machinery is kept as <code>glove80-lean.keymap</code>.</p>
+<p><strong>The Corne.</strong> Your own keymap. Nothing from v52 or MoErgo. Edits: Gaming and Gaming2 removed (layer numbers shifted to match) and three Movement keys added.</p>
+<p><strong>Key positions:</strong> the Go60 and Glove80 drawings use the key positions and thumb angles from MoErgo's own firmware (their ZMK physical layout files), so the thumb fans and the lowered outer columns match the real boards. The two Go60 trackpads are not drawn. The Corne drawing is still approximate.</p><p><strong>Be exact about v52:</strong> on the Go60 and Glove80 Base layers, the home row mods (A S D F, J K L ;) and every thumb key (the hold-taps and Space) are v52's, because you said the Glove versions were best tuned. G and H still hold the Typing layer, and the other keys on the Base layer are yours. The Corne keeps its own tuned home row mods and thumb behaviors, since the Corne runs upstream ZMK without v52's machinery. Roughly: the main Go60 and Glove80 files are v52 files with 8 layers replaced by Corne layouts, but with v52's typing behavior on the Base layer; the Corne is untouched by v52.</p>
+<p><strong>From your Go60 export:</strong> the key order check (against its position names), the left trackpad scaling, Y-invert and scroll mapping, and Space on a thumb key. Its Keypad and SymbolNav layers are not carried over, because the Corne Numbers and Movement layers and v52's Number layer cover them.</p>
+<p><strong>From your Glove80 export:</strong> Space and Backspace on the outermost lower thumb keys, with Backspace holding Movement, and the Linux setting. The Age of Empires layer and its <code>goToKing</code> macro are in both bigger boards' files (on the Go60 the keys are moved onto its grid; its Shift, Ctrl and F8 thumb keys were left out because the Go60's thumbs hold the main layers). It reuses the layer slot of v52's Colemak, which nothing reaches any more. Your export's extra alphabets are not in v52.</p>
+<p><strong>Home row mods and thumb timing:</strong> to change how sensitive they are, v52 has one setting block near the top of the keymap file (<code>DIFFICULTY_LEVEL</code>, and the thumb hold time).</p>
+<p><strong>Thumb keys:</strong> on the Go60 the three thumb keys on each side follow the Corne exactly: Esc, Backspace, Del on the left; Tab, Space, Enter on the right, with the same layer holds. The bottom-row key next to each thumb cluster is a spare 4th thumb key (left: Backspace, right: the Windows key), as you asked.</p>
+<p><strong>Left out:</strong> v52's Colemak (its layer slot now holds Age of Empires), Enthium, Dvorak and macOS support. The Go60 and Glove80 files are very large (about 10,000 lines each) because they carry all of v52's machinery.</p>
+<p><strong>Checked:</strong> the Corne builds in CI, and the Go60 and Glove80 files both compile (left and right halves) with MoErgo's firmware fork. Nothing here has been flashed or typed on yet.</p>
+</div>
+</main>
