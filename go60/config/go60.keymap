@@ -10404,11 +10404,6 @@ macros {
 /* Corne core behaviors */
 / {
     behaviors {
-        klog: klog {
-            compatible = "zmk,behavior-klog";
-            #binding-cells = <1>;
-        };
-
         c_homeRowModRight: c_homeRowModRight {
             compatible = "zmk,behavior-hold-tap";
             bindings = <&kp>, <&kp>;

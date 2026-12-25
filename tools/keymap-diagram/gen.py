@@ -28,7 +28,6 @@ def simplify(tok,names):
     if b in('mo','to','tog','sl'): return {'k':'','h':{'mo':'hold ','to':'go ','tog':'toggle ','sl':'sticky '}[b]+L(a[0]),'x':1}
     if b=='mkp': return {'k':a[0],'h':'mouse'}
     if b=='bt': return {'k':'BT '+' '.join(a[0:2]).replace('BT_','').replace('SEL ','')}
-    if b=='klog': return {'k':'klog '+a[0],'h':'logger'}
     if b=='rgb_ug': return {'k':a[0].replace('RGB_','RGB ')}
     if b=='out': return {'k':a[0].replace('OUT_','')}
     if b.startswith('parang') or b.endswith('parang_left') or b.endswith('parang_right'): return {'k':'( <' if 'left' in b else ') >'}
