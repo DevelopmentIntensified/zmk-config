@@ -10,6 +10,9 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IMAGE=zmkfirmware/zmk-build-arm:3.5-branch
+# Optional overrides for testing other MoErgo firmware, e.g. per-key RGB:
+#   MOERGO_REF=refs/pull/36/head EXTRA_CONF=CONFIG_EXPERIMENTAL_RGB_LAYER=y NAME_SUFFIX=_rgb scripts/build.sh go60 glove80
+MOERGO_REF="${MOERGO_REF:-}"; EXTRA_CONF="${EXTRA_CONF:-}"; NAME_SUFFIX="${NAME_SUFFIX:-}"
 MOERGO_REV=$(cat "$REPO/scripts/moergo-rev")   # moergo-sc/zmk tag v26.09 (latest release)
 CLEAN=0; DOCKER=auto; ONLY=()
 for a in "$@"; do case $a in
@@ -42,6 +45,7 @@ setup_upstream() {  # upstream ZMK, pinned by config/west.yml
 }
 setup_moergo() {  # MoErgo fork, pinned by MOERGO_REV above
   local ws="$B/ws-moergo"
+  if [ -n "$MOERGO_REF" ]; then ws="$B/ws-moergo-ref"; MOERGO_REV=$(git ls-remote https://github.com/moergo-sc/zmk "$MOERGO_REF" | cut -f1); fi
   if [ ! -f "$ws/.rev-$MOERGO_REV" ]; then
     rm -rf "$ws"; mkdir -p "$ws/zmk"; cd "$ws/zmk"
     git init -q; git fetch -q --depth 1 https://github.com/moergo-sc/zmk "$MOERGO_REV"; git checkout -q FETCH_HEAD
@@ -60,12 +64,16 @@ build() {
   local base fork board shield name keymap args cfg ws extra=()
   IFS='|' read -r fork board shield name keymap args <<<"$1"
   want "$name" || return 0
-  if [ "$fork" = moergo ]; then ws="$B/ws-moergo"; extra=(); else ws="$B/ws"; extra=(-DZMK_EXTRA_MODULES="$REPO"); fi
+  if [ -n "$NAME_SUFFIX" ] && [ "$fork" = moergo ]; then name="${name%-[lr]h}${NAME_SUFFIX}-${name##*-}"; fi
+  if [ "$fork" = moergo ]; then ws="$B/ws-moergo"; [ -n "$MOERGO_REF" ] && ws="$B/ws-moergo-ref"; extra=(); else ws="$B/ws"; extra=(-DZMK_EXTRA_MODULES="$REPO"); fi
   cfg="$REPO/config"
   if [ -n "$keymap" ]; then  # stage the keymap as <board>.keymap in its own config dir
     cfg="$B/cfg/$name"; rm -rf "$cfg"; mkdir -p "$cfg"
     base="${board%_[lr]h}"; cp "$REPO/$keymap" "$cfg/$base.keymap"
     [ -f "${REPO}/${keymap%.keymap}.conf" ] && cp "${REPO}/${keymap%.keymap}.conf" "$cfg/$base.conf"
+    # per-key RGB layer colours only exist in MoErgo PR 36; drop the setting for release builds
+    [ -z "$MOERGO_REF" ] && [ -f "$cfg/$base.conf" ] && sed -i '/^CONFIG_EXPERIMENTAL_RGB_LAYER=/d' "$cfg/$base.conf"
+    [ -n "$EXTRA_CONF" ] && [ "$fork" = moergo ] && printf "\n%s\n" "$EXTRA_CONF" >> "$cfg/$base.conf"
     [ -f "$(dirname "$REPO/$keymap")/info.json" ] && cp "$(dirname "$REPO/$keymap")/info.json" "$cfg/"
   fi
   sh=(); [ "$shield" != - ] && sh=(-DSHIELD="$shield")
