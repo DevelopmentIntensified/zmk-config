@@ -22,3 +22,28 @@ include:
     shield: corne_left
   - board: nice_nano_v2
     shield: corne_right
+  # MoErgo fork targets: each half is its own board (keymaps live on the layout branch)
+  - fork: moergo
+    board: glove80_lh
+    artifact-name: glove80-lh
+    keymap: glove80/glove80.keymap
+  - fork: moergo
+    board: glove80_rh
+    artifact-name: glove80-rh
+    keymap: glove80/glove80.keymap
+  - fork: moergo
+    board: glove80_lh
+    artifact-name: glove80-lean-lh
+    keymap: glove80/glove80-lean.keymap
+  - fork: moergo
+    board: glove80_rh
+    artifact-name: glove80-lean-rh
+    keymap: glove80/glove80-lean.keymap
+  - fork: moergo
+    board: go60_lh
+    artifact-name: go60-lh
+    keymap: go60/config/go60.keymap
+  - fork: moergo
+    board: go60_rh
+    artifact-name: go60-rh
+    keymap: go60/config/go60.keymap
