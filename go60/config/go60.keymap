@@ -359,10 +359,10 @@
         bindings = <
           ___ ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ ___
           ___ ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ ___
-          ___ MAJ CYN GRN YLW ___                             ___ YLW GRN CYN MAJ ___
-          YLW ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ YLW
-                  ___ ___ LAC                                     LAC ___ ___
-                                  BSL BNL BCL     LAC LAC LAC
+          ___ ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ ___
+          ___ ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ ___
+                  ___ ___ ___                                     ___ ___ ___
+                                  ___ ___ ___     ___ ___ ___
         >;
         layer-id = <0>;
       };
@@ -559,6 +559,48 @@
                                   ___ ___ ___     ___ ___ ___
         >;
         layer-id = <LAYER_Factory>;
+      };
+      #endif
+
+      #ifdef LAYER_AoE
+      AoE {
+        bindings = <
+          ___ ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ ___
+          ___ GOL GOL GOL GOL GOL                             ___ ___ ___ ___ ___ ___
+          ___ ORN ORN ORN ORN ORN                             ___ ___ ___ ___ ___ ___
+          ___ ORN ORN ORN ORN ORN                             ___ ___ ___ ___ ___ ___
+                  ___ ___ ___                                     ___ ___ ___
+                                  RED RED GOL     ___ ___ ___
+        >;
+        layer-id = <LAYER_AoE>;
+      };
+      #endif
+
+      #ifdef LAYER_AoE2
+      AoE2 {
+        bindings = <
+          ___ ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ ___
+          ___ AZU AZU AZU AZU AZU                             ___ ___ ___ ___ ___ ___
+          ___ GOL GOL GOL GOL GOL                             ___ ___ ___ ___ ___ ___
+          ___ CYN CYN CYN CYN CYN                             ___ ___ ___ ___ ___ ___
+                  ___ ___ ___                                     ___ ___ ___
+                                  ___ ___ RED     ___ ___ ___
+        >;
+        layer-id = <LAYER_AoE2>;
+      };
+      #endif
+
+      #ifdef LAYER_TrackpadClick
+      TrackpadClick {
+        bindings = <
+          ___ ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ ___
+          ___ ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ ___
+          ___ ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ ___
+          ___ ___ ___ ___ ___ ___                             ___ ___ ___ ___ ___ ___
+                  ___ ___ ___                                     ___ ___ ___
+                                  PNK PNK PNK     PNK PNK PNK
+        >;
+        layer-id = <LAYER_TrackpadClick>;
       };
       #endif
 
