@@ -10610,7 +10610,7 @@ macros {
             bindings = <
                 &kp LALT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp N0  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &kp HOME  &kp A  &kp S  &kp D  &kp F  &kp G  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp TAB  &kp A  &kp S  &kp D  &kp F  &kp G  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp H  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp LC(COMMA)  &kp DOT  &kp COMMA  &kp PG_UP  &kp PG_DN  &goToKing
                 &kp LSHFT  &kp LCTRL  &thumb LAYER_AoE2 ESCAPE  &to LAYER_QWERTY  &trans  &trans
