@@ -570,7 +570,7 @@
           ___ ORN ORN ORN ORN ORN                             ___ ___ ___ ___ ___ ___
           ___ ORN ORN ORN ORN ORN                             ___ ___ ___ ___ ___ ___
                   ___ ___ ___                                     ___ ___ ___
-                                  RED RED GOL     ___ ___ ___
+                                  RED RED GOL     RED ___ ___
         >;
         layer-id = <LAYER_AoE>;
       };
@@ -10613,7 +10613,7 @@ macros {
                 &kp HOME  &kp A  &kp S  &kp D  &kp F  &kp G  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp DOT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp COMMA  &kp LALT  &kp LCTRL  &kp PG_UP  &kp PG_DN  &goToKing
-                &kp LSHFT  &kp LCTRL  &thumb LAYER_AoE2 ESCAPE  &trans  &trans  &trans
+                &kp LSHFT  &kp LCTRL  &thumb LAYER_AoE2 ESCAPE  &to LAYER_QWERTY  &trans  &trans
             >;
         };
 
