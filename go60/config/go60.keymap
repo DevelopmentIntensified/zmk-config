@@ -10612,7 +10612,7 @@ macros {
                 &kp N0  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp HOME  &kp A  &kp S  &kp D  &kp F  &kp G  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp DOT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &kp COMMA  &kp LALT  &kp LCTRL  &kp PG_UP  &kp PG_DN  &goToKing
+                &kp COMMA  &kp LALT  &kp DOT  &kp PG_UP  &kp PG_DN  &goToKing
                 &kp LSHFT  &kp LCTRL  &thumb LAYER_AoE2 ESCAPE  &to LAYER_QWERTY  &trans  &trans
             >;
         };
