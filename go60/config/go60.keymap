@@ -10611,8 +10611,8 @@ macros {
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp N0  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &kp HOME  &kp A  &kp S  &kp D  &kp F  &kp G  &trans  &trans  &trans  &trans  &trans  &trans
-                &kp DOT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &kp COMMA  &kp LALT  &kp DOT  &kp PG_UP  &kp PG_DN  &goToKing
+                &kp COMMA  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp H  &kp LALT  &kp DOT  &kp PG_UP  &kp PG_DN  &goToKing
                 &kp LSHFT  &kp LCTRL  &thumb LAYER_AoE2 ESCAPE  &to LAYER_QWERTY  &trans  &trans
             >;
         };
